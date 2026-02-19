@@ -29,11 +29,7 @@
             --shadow-card: 0 8px 25px rgba(214, 51, 108, 0.1);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Quicksand', sans-serif;
@@ -44,234 +40,91 @@
             min-height: 100vh;
         }
 
-        /* Login Screen */
-        .login-screen {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            padding: 2rem;
-        }
-
+        .login-screen { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 2rem; }
         .login-card {
-            background: var(--white);
-            border-radius: 2rem;
-            padding: 3rem;
-            box-shadow: var(--shadow-card);
-            border: 3px solid var(--pink-soft);
-            max-width: 420px;
-            width: 100%;
-            text-align: center;
+            background: var(--white); border-radius: 2rem; padding: 3rem; box-shadow: var(--shadow-card);
+            border: 3px solid var(--pink-soft); max-width: 420px; width: 100%; text-align: center;
         }
-
         .login-card .logo-cat { font-size: 4rem; display: block; margin-bottom: 1rem; }
         .login-card h1 { font-family: 'Pacifico', cursive; color: var(--pink-dark); font-size: 1.8rem; margin-bottom: 0.5rem; }
         .login-card p { color: var(--text-muted); margin-bottom: 1.5rem; }
-
         .login-card input {
-            width: 100%;
-            padding: 0.85rem 1.2rem;
-            border: 2px solid var(--pink-soft);
-            border-radius: 1rem;
-            font-family: 'Quicksand', sans-serif;
-            font-size: 1rem;
-            margin-bottom: 1rem;
-            outline: none;
-            transition: border-color 0.3s;
+            width: 100%; padding: 0.85rem 1.2rem; border: 2px solid var(--pink-soft); border-radius: 1rem;
+            font-family: 'Quicksand', sans-serif; font-size: 1rem; margin-bottom: 1rem; outline: none; transition: border-color 0.3s;
         }
         .login-card input:focus { border-color: var(--pink-main); }
-
         .login-btn {
-            width: 100%;
-            padding: 0.85rem;
-            background: linear-gradient(135deg, var(--pink-main), var(--lavender-dark));
-            color: white;
-            border: none;
-            border-radius: 1rem;
-            font-family: 'Quicksand', sans-serif;
-            font-size: 1.05rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            margin-bottom: 0.75rem;
+            width: 100%; padding: 0.85rem; background: linear-gradient(135deg, var(--pink-main), var(--lavender-dark));
+            color: white; border: none; border-radius: 1rem; font-family: 'Quicksand', sans-serif;
+            font-size: 1.05rem; font-weight: 700; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; margin-bottom: 0.75rem;
         }
         .login-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); }
-
         .login-toggle { color: var(--pink-dark); cursor: pointer; font-weight: 600; font-size: 0.9rem; }
         .login-toggle:hover { text-decoration: underline; }
-
         .login-error { color: #e03131; font-size: 0.85rem; margin-bottom: 1rem; display: none; }
-
         .app-container { display: none; }
 
-        /* Decorative Elements */
         .sparkle { position: fixed; pointer-events: none; z-index: 0; opacity: 0.3; }
         .sparkle-1 { top: 10%; left: 5%; font-size: 2rem; animation: twinkle 2s ease-in-out infinite; }
         .sparkle-2 { top: 20%; right: 10%; font-size: 1.5rem; animation: twinkle 2.5s ease-in-out infinite 0.5s; }
         .sparkle-3 { bottom: 30%; left: 8%; font-size: 1.8rem; animation: twinkle 3s ease-in-out infinite 1s; }
         .sparkle-4 { bottom: 15%; right: 15%; font-size: 2.2rem; animation: twinkle 2.2s ease-in-out infinite 0.3s; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 0.6; transform: scale(1.2); } }
 
-        @keyframes twinkle {
-            0%, 100% { opacity: 0.3; transform: scale(1); }
-            50% { opacity: 0.6; transform: scale(1.2); }
-        }
-
-        /* Header */
         .header {
             background: linear-gradient(135deg, var(--pink-main) 0%, var(--lavender-dark) 100%);
-            color: white;
-            padding: 1.5rem 2rem;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: var(--shadow-soft);
+            color: white; padding: 1.5rem 2rem; position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow-soft);
         }
-
-        .header-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
+        .header-content { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
         .logo { display: flex; align-items: center; gap: 1rem; }
         .logo-text { font-family: 'Pacifico', cursive; font-size: 1.8rem; }
         .logo-cat { font-size: 2.5rem; animation: catBounce 3s ease-in-out infinite; }
-
-        @keyframes catBounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-5px); }
-        }
-
+        @keyframes catBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
         .header-subtitle { font-size: 0.9rem; opacity: 0.9; font-weight: 500; }
         .header-right { display: flex; align-items: center; gap: 1rem; }
-
         .countdown-box {
-            background: rgba(255, 255, 255, 0.2);
-            padding: 0.75rem 1.25rem;
-            border-radius: 1rem;
-            backdrop-filter: blur(10px);
-            text-align: center;
+            background: rgba(255,255,255,0.2); padding: 0.75rem 1.25rem; border-radius: 1rem;
+            backdrop-filter: blur(10px); text-align: center; cursor: pointer;
         }
-
+        .countdown-box:hover { background: rgba(255,255,255,0.3); }
         .countdown-label { font-size: 0.75rem; opacity: 0.9; }
         .countdown-value { font-size: 1.5rem; font-weight: 700; }
-
         .logout-btn {
-            background: rgba(255,255,255,0.2);
-            border: none;
-            color: white;
-            padding: 0.5rem 1rem;
-            border-radius: 1rem;
-            cursor: pointer;
-            font-family: 'Quicksand', sans-serif;
-            font-weight: 600;
-            font-size: 0.85rem;
+            background: rgba(255,255,255,0.2); border: none; color: white; padding: 0.5rem 1rem;
+            border-radius: 1rem; cursor: pointer; font-family: 'Quicksand', sans-serif; font-weight: 600; font-size: 0.85rem;
         }
         .logout-btn:hover { background: rgba(255,255,255,0.3); }
 
-        /* Navigation */
-        .nav {
-            background: var(--white);
-            border-bottom: 3px solid var(--pink-soft);
-            padding: 0.5rem 2rem;
-            position: sticky;
-            top: 85px;
-            z-index: 99;
-        }
-
-        .nav-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            gap: 0.5rem;
-            overflow-x: auto;
-            padding: 0.5rem 0;
-        }
-
+        .nav { background: var(--white); border-bottom: 3px solid var(--pink-soft); padding: 0.5rem 2rem; position: sticky; top: 85px; z-index: 99; }
+        .nav-content { max-width: 1400px; margin: 0 auto; display: flex; gap: 0.5rem; overflow-x: auto; padding: 0.5rem 0; }
         .nav-btn {
-            padding: 0.6rem 1.2rem;
-            border: none;
-            background: transparent;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            font-weight: 600;
-            cursor: pointer;
-            border-radius: 2rem;
-            white-space: nowrap;
-            transition: all 0.3s ease;
-            font-family: 'Quicksand', sans-serif;
+            padding: 0.6rem 1.2rem; border: none; background: transparent; color: var(--text-muted);
+            font-size: 0.9rem; font-weight: 600; cursor: pointer; border-radius: 2rem; white-space: nowrap;
+            transition: all 0.3s ease; font-family: 'Quicksand', sans-serif;
         }
-
         .nav-btn:hover { background: var(--pink-pale); color: var(--pink-dark); }
-        .nav-btn.active {
-            background: linear-gradient(135deg, var(--pink-main), var(--lavender-dark));
-            color: white;
-            box-shadow: var(--shadow-soft);
-        }
+        .nav-btn.active { background: linear-gradient(135deg, var(--pink-main), var(--lavender-dark)); color: white; box-shadow: var(--shadow-soft); }
 
-        /* Main Content */
         .main { max-width: 1400px; margin: 0 auto; padding: 2rem; position: relative; z-index: 1; }
-
-        /* Sections */
         .section { display: none; animation: fadeIn 0.4s ease; }
         .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        .section-title { font-size: 1.6rem; font-weight: 700; color: var(--pink-dark); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(15px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .section-title {
-            font-size: 1.6rem;
-            font-weight: 700;
-            color: var(--pink-dark);
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        /* Cards */
         .card {
-            background: var(--white);
-            border-radius: 1.5rem;
-            padding: 1.5rem;
-            box-shadow: var(--shadow-card);
-            margin-bottom: 1.5rem;
-            border: 2px solid var(--pink-pale);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: var(--white); border-radius: 1.5rem; padding: 1.5rem; box-shadow: var(--shadow-card);
+            margin-bottom: 1.5rem; border: 2px solid var(--pink-pale); transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
-
         .card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(214, 51, 108, 0.15); }
+        .card-title { font-size: 1.1rem; font-weight: 700; color: var(--pink-dark); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
 
-        .card-title {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--pink-dark);
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        /* Grid Layouts */
         .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
         .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
         .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
 
-        /* Stats Cards */
         .stat-card {
-            background: linear-gradient(135deg, var(--white) 0%, var(--pink-pale) 100%);
-            border-radius: 1.5rem;
-            padding: 1.5rem;
-            text-align: center;
-            box-shadow: var(--shadow-card);
-            border: 2px solid var(--pink-soft);
-            transition: transform 0.3s ease;
+            background: linear-gradient(135deg, var(--white) 0%, var(--pink-pale) 100%); border-radius: 1.5rem;
+            padding: 1.5rem; text-align: center; box-shadow: var(--shadow-card); border: 2px solid var(--pink-soft); transition: transform 0.3s ease;
         }
         .stat-card:hover { transform: scale(1.03); }
         .stat-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
@@ -279,94 +132,93 @@
         .stat-label { font-size: 0.9rem; color: var(--text-muted); font-weight: 500; }
         .stat-sub { font-size: 0.8rem; color: var(--mint-dark); margin-top: 0.3rem; font-weight: 600; }
 
-        /* Luna Cat Card */
         .luna-card {
-            background: linear-gradient(135deg, var(--lavender) 0%, var(--pink-soft) 100%);
-            border-radius: 1.5rem;
-            padding: 1.5rem;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
+            background: linear-gradient(135deg, var(--lavender) 0%, var(--pink-soft) 100%); border-radius: 1.5rem;
+            padding: 1.5rem; text-align: center; position: relative; overflow: hidden;
         }
-
         .luna-emoji { font-size: 4rem; animation: catPurr 2s ease-in-out infinite; }
         @keyframes catPurr { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
         .luna-message { font-style: italic; color: var(--text-dark); margin-top: 0.75rem; font-weight: 500; }
         .luna-name { font-family: 'Pacifico', cursive; color: var(--pink-dark); font-size: 1.2rem; margin-top: 0.5rem; }
 
-        /* Progress Bars */
         .progress-item { margin-bottom: 1.25rem; }
         .progress-header { display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.9rem; }
         .progress-bar { height: 12px; background: var(--pink-pale); border-radius: 10px; overflow: hidden; }
-        .progress-fill {
-            height: 100%;
-            border-radius: 10px;
-            transition: width 0.5s ease;
-            background: linear-gradient(90deg, var(--pink-main), var(--lavender-dark));
-        }
+        .progress-fill { height: 100%; border-radius: 10px; transition: width 0.5s ease; background: linear-gradient(90deg, var(--pink-main), var(--lavender-dark)); }
         .progress-fill.green { background: linear-gradient(90deg, var(--mint-dark), #20c997); }
         .progress-fill.peach { background: linear-gradient(90deg, var(--peach-dark), #fcc419); }
 
-        /* Checklists */
         .checklist { list-style: none; }
         .checklist-item {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 0.85rem;
-            border-radius: 1rem;
-            transition: all 0.2s ease;
-            margin-bottom: 0.5rem;
-            background: var(--pink-pale);
+            display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem; border-radius: 1rem;
+            transition: all 0.2s ease; margin-bottom: 0.5rem; background: var(--pink-pale);
         }
         .checklist-item:hover { background: var(--pink-soft); }
         .checklist-item input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--pink-main); cursor: pointer; }
         .checklist-item.checked label { text-decoration: line-through; color: var(--text-muted); }
         .checklist-item label { cursor: pointer; font-weight: 500; flex: 1; }
         .checklist-item .time-badge {
-            font-size: 0.75rem;
-            background: var(--white);
-            padding: 0.25rem 0.6rem;
-            border-radius: 1rem;
-            color: var(--pink-dark);
-            font-weight: 600;
+            font-size: 0.75rem; background: var(--white); padding: 0.25rem 0.6rem; border-radius: 1rem;
+            color: var(--pink-dark); font-weight: 600;
         }
 
-        /* Topic Cards */
-        .topic-card {
-            background: var(--white);
-            border-radius: 1rem;
-            padding: 1rem;
-            border: 2px solid var(--pink-pale);
-            margin-bottom: 0.75rem;
-            transition: all 0.2s ease;
+        /* Topic accordion styles */
+        .topic-accordion { margin-bottom: 0.75rem; }
+        .topic-accordion-header {
+            display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.25rem;
+            background: var(--white); border: 2px solid var(--pink-pale); border-radius: 1rem; cursor: pointer;
+            transition: all 0.2s ease; user-select: none;
         }
-        .topic-card:hover { border-color: var(--pink-main); background: var(--pink-pale); }
-        .topic-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+        .topic-accordion-header:hover { border-color: var(--pink-main); background: var(--pink-pale); }
+        .topic-accordion-header.open { border-radius: 1rem 1rem 0 0; border-color: var(--pink-main); background: var(--pink-pale); }
+        .topic-accordion-left { display: flex; align-items: center; gap: 0.75rem; }
+        .topic-accordion-arrow { transition: transform 0.3s; font-size: 0.9rem; }
+        .topic-accordion-header.open .topic-accordion-arrow { transform: rotate(90deg); }
         .topic-name { font-weight: 700; color: var(--text-dark); }
         .topic-weight {
-            font-size: 0.8rem;
-            background: linear-gradient(135deg, var(--pink-main), var(--lavender-dark));
-            color: white;
-            padding: 0.25rem 0.6rem;
-            border-radius: 1rem;
-            font-weight: 600;
+            font-size: 0.8rem; background: linear-gradient(135deg, var(--pink-main), var(--lavender-dark));
+            color: white; padding: 0.25rem 0.6rem; border-radius: 1rem; font-weight: 600; white-space: nowrap;
         }
-        .topic-modules { font-size: 0.85rem; color: var(--text-muted); }
+        .topic-meta { font-size: 0.8rem; color: var(--text-muted); margin-left: 1.5rem; }
+        .topic-accordion-body {
+            display: none; border: 2px solid var(--pink-main); border-top: none;
+            border-radius: 0 0 1rem 1rem; background: var(--white); padding: 0.75rem;
+        }
+        .topic-accordion-body.open { display: block; }
 
-        /* Quote */
+        .module-item {
+            background: var(--pink-pale); border-radius: 0.75rem; padding: 0.75rem 1rem; margin-bottom: 0.5rem;
+        }
+        .module-item:last-child { margin-bottom: 0; }
+        .module-name { font-weight: 600; font-size: 0.9rem; color: var(--text-dark); margin-bottom: 0.5rem; }
+        .module-controls { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+        .module-checkbox { display: flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; cursor: pointer; }
+        .module-checkbox input { width: 18px; height: 18px; accent-color: var(--pink-main); cursor: pointer; }
+        .confidence-btns { display: flex; gap: 0.25rem; }
+        .conf-btn {
+            width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--pink-soft);
+            background: var(--white); font-size: 0.7rem; font-weight: 700; cursor: pointer;
+            transition: all 0.2s; display: flex; align-items: center; justify-content: center;
+            font-family: 'Quicksand', sans-serif; color: var(--text-muted);
+        }
+        .conf-btn:hover { border-color: var(--pink-main); background: var(--pink-pale); }
+        .conf-btn.active-1 { background: #868e96; color: white; border-color: #868e96; }
+        .conf-btn.active-2 { background: #e03131; color: white; border-color: #e03131; }
+        .conf-btn.active-3 { background: var(--peach-dark); color: white; border-color: var(--peach-dark); }
+        .conf-btn.active-4 { background: var(--lavender-dark); color: white; border-color: var(--lavender-dark); }
+        .conf-btn.active-5 { background: var(--mint-dark); color: white; border-color: var(--mint-dark); }
+        .conf-label { font-size: 0.7rem; color: var(--text-muted); margin-left: 0.25rem; white-space: nowrap; }
+
+        .topic-progress-bar { margin-top: 0.5rem; }
+        .topic-progress-bar .progress-bar { height: 8px; }
+
         .quote-card {
-            background: linear-gradient(135deg, var(--pink-main) 0%, var(--lavender-dark) 100%);
-            border-radius: 1.5rem;
-            padding: 2rem;
-            color: white;
-            text-align: center;
-            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--pink-main) 0%, var(--lavender-dark) 100%); border-radius: 1.5rem;
+            padding: 2rem; color: white; text-align: center; margin-bottom: 1.5rem;
         }
         .quote-text { font-size: 1.3rem; font-style: italic; margin-bottom: 0.75rem; font-weight: 500; }
         .quote-author { font-size: 0.9rem; opacity: 0.9; }
 
-        /* Schedule Table */
         .schedule-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
         .schedule-table th {
             background: linear-gradient(135deg, var(--pink-main), var(--lavender-dark));
@@ -379,88 +231,72 @@
         .schedule-table tr:last-child td:first-child { border-radius: 0 0 0 1rem; }
         .schedule-table tr:last-child td:last-child { border-radius: 0 0 1rem 0; }
 
-        /* Status Badges */
         .status-badge { display: inline-block; padding: 0.3rem 0.75rem; border-radius: 1rem; font-size: 0.8rem; font-weight: 600; }
         .status-not-started { background: var(--pink-pale); color: var(--pink-dark); }
         .status-in-progress { background: var(--peach); color: var(--peach-dark); }
         .status-review { background: var(--lavender); color: var(--lavender-dark); }
         .status-complete { background: var(--mint); color: var(--mint-dark); }
 
-        /* Countdown */
         .countdown-big { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin: 2rem 0; }
         .countdown-unit {
-            background: var(--white); border-radius: 1.5rem; padding: 1.5rem 2rem;
-            text-align: center; box-shadow: var(--shadow-card); border: 3px solid var(--pink-soft); min-width: 120px;
+            background: var(--white); border-radius: 1.5rem; padding: 1.5rem 2rem; text-align: center;
+            box-shadow: var(--shadow-card); border: 3px solid var(--pink-soft); min-width: 120px;
         }
         .countdown-number { font-size: 3rem; font-weight: 700; color: var(--pink-dark); }
         .countdown-text { font-size: 0.9rem; color: var(--text-muted); font-weight: 600; }
 
-        /* Cute Alert */
         .cute-alert {
-            background: linear-gradient(135deg, var(--mint) 0%, var(--lavender) 100%);
-            border-radius: 1rem; padding: 1rem 1.5rem; margin-bottom: 1rem;
-            display: flex; align-items: center; gap: 1rem; border: 2px solid var(--mint-dark);
+            background: linear-gradient(135deg, var(--mint) 0%, var(--lavender) 100%); border-radius: 1rem;
+            padding: 1rem 1.5rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem; border: 2px solid var(--mint-dark);
         }
         .cute-alert-icon { font-size: 1.5rem; }
         .cute-alert-text { font-weight: 500; }
 
-        /* Week Grid */
         .week-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5rem; margin-top: 1rem; }
         .day-card { background: var(--pink-pale); border-radius: 1rem; padding: 0.75rem; text-align: center; font-size: 0.85rem; }
         .day-card.today { background: linear-gradient(135deg, var(--pink-main), var(--lavender-dark)); color: white; }
         .day-name { font-weight: 700; margin-bottom: 0.5rem; }
         .day-hours { font-size: 1.2rem; font-weight: 700; }
 
-        /* Tip */
         .tip-card {
-            background: linear-gradient(135deg, var(--peach) 0%, var(--pink-soft) 100%);
-            border-radius: 1rem; padding: 1rem 1.5rem; margin-top: 1rem; border-left: 4px solid var(--peach-dark);
+            background: linear-gradient(135deg, var(--peach) 0%, var(--pink-soft) 100%); border-radius: 1rem;
+            padding: 1rem 1.5rem; margin-top: 1rem; border-left: 4px solid var(--peach-dark);
         }
         .tip-title { font-weight: 700; color: var(--peach-dark); margin-bottom: 0.5rem; }
 
-        /* Footer */
         .footer-luna { text-align: center; padding: 2rem; color: var(--text-muted); }
         .footer-luna .cat { font-size: 3rem; margin-bottom: 0.5rem; }
 
-        /* Editable progress percentage */
-        .editable-pct {
-            cursor: pointer;
-            border-bottom: 1px dashed var(--pink-main);
-            transition: background 0.2s;
-        }
-        .editable-pct:hover { background: var(--pink-pale); border-radius: 4px; padding: 0 4px; }
-
-        /* Input forms */
-        .mini-form {
-            display: flex;
-            gap: 0.5rem;
-            align-items: center;
-            margin-top: 0.75rem;
-            flex-wrap: wrap;
-        }
+        .mini-form { display: flex; gap: 0.5rem; align-items: center; margin-top: 0.75rem; flex-wrap: wrap; }
         .mini-form input, .mini-form select {
-            padding: 0.5rem 0.75rem;
-            border: 2px solid var(--pink-soft);
-            border-radius: 0.75rem;
-            font-family: 'Quicksand', sans-serif;
-            font-size: 0.85rem;
-            outline: none;
+            padding: 0.5rem 0.75rem; border: 2px solid var(--pink-soft); border-radius: 0.75rem;
+            font-family: 'Quicksand', sans-serif; font-size: 0.85rem; outline: none;
         }
         .mini-form input:focus, .mini-form select:focus { border-color: var(--pink-main); }
         .mini-form button {
-            padding: 0.5rem 1rem;
-            background: linear-gradient(135deg, var(--pink-main), var(--lavender-dark));
-            color: white;
-            border: none;
-            border-radius: 0.75rem;
-            font-family: 'Quicksand', sans-serif;
-            font-weight: 700;
-            font-size: 0.85rem;
-            cursor: pointer;
+            padding: 0.5rem 1rem; background: linear-gradient(135deg, var(--pink-main), var(--lavender-dark));
+            color: white; border: none; border-radius: 0.75rem; font-family: 'Quicksand', sans-serif;
+            font-weight: 700; font-size: 0.85rem; cursor: pointer;
         }
         .mini-form button:hover { opacity: 0.9; }
 
-        /* Mobile Responsive */
+        /* Hours tracker indicator */
+        .hours-indicator { font-size: 1.8rem; font-weight: 700; text-align: center; padding: 0.5rem; border-radius: 1rem; }
+        .hours-green { color: var(--mint-dark); background: var(--mint); }
+        .hours-yellow { color: var(--peach-dark); background: var(--peach); }
+        .hours-red { color: #e03131; background: #ffe3e3; }
+
+        .editable-value {
+            cursor: pointer; border-bottom: 1px dashed var(--pink-main); transition: background 0.2s;
+        }
+        .editable-value:hover { background: var(--pink-pale); border-radius: 4px; padding: 0 4px; }
+
+        /* Study hours log table */
+        .hours-log { max-height: 200px; overflow-y: auto; font-size: 0.85rem; }
+        .hours-log table { width: 100%; border-collapse: collapse; }
+        .hours-log th { text-align: left; padding: 0.4rem; color: var(--pink-dark); font-weight: 600; border-bottom: 2px solid var(--pink-soft); }
+        .hours-log td { padding: 0.4rem; border-bottom: 1px solid var(--pink-pale); }
+
         @media (max-width: 768px) {
             .header-content { flex-direction: column; text-align: center; }
             .nav { top: 140px; }
@@ -471,6 +307,7 @@
             .countdown-number { font-size: 2rem; }
             .week-grid { grid-template-columns: repeat(4, 1fr); }
             .main { padding: 1rem; }
+            .module-controls { flex-direction: column; align-items: flex-start; }
         }
 
         @media print {
@@ -498,13 +335,11 @@
 
 <!-- APP -->
 <div class="app-container" id="appContainer">
-    <!-- Decorative Sparkles -->
     <div class="sparkle sparkle-1">✨</div>
     <div class="sparkle sparkle-2">💖</div>
     <div class="sparkle sparkle-3">⭐</div>
     <div class="sparkle sparkle-4">🌸</div>
 
-    <!-- Header -->
     <header class="header">
         <div class="header-content">
             <div class="logo">
@@ -515,8 +350,8 @@
                 </div>
             </div>
             <div class="header-right">
-                <div class="countdown-box">
-                    <div class="countdown-label">Exam Day: May 19, 2026</div>
+                <div class="countdown-box" onclick="editExamDate()">
+                    <div class="countdown-label" id="examDateLabel">Exam Day: May 19, 2026</div>
                     <div class="countdown-value" id="headerCountdown">Loading...</div>
                 </div>
                 <button class="logout-btn" onclick="handleLogout()">🚪 Logout</button>
@@ -524,7 +359,6 @@
         </div>
     </header>
 
-    <!-- Navigation -->
     <nav class="nav">
         <div class="nav-content">
             <button class="nav-btn active" data-section="dashboard">🏠 Dashboard</button>
@@ -535,7 +369,6 @@
         </div>
     </nav>
 
-    <!-- Main Content -->
     <main class="main">
         <!-- Dashboard Section -->
         <section class="section active" id="dashboard">
@@ -561,15 +394,36 @@
                 </div>
                 <div class="stat-card">
                     <div class="stat-icon">⏰</div>
-                    <div class="stat-value" id="studyHours">0</div>
-                    <div class="stat-label">Study Hours</div>
-                    <div class="stat-sub">This Week</div>
+                    <div class="stat-value" id="totalHoursStudied">0</div>
+                    <div class="stat-label">Total Hours Studied</div>
+                    <div class="stat-sub" id="hoursGoalSub">of 300 goal</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-icon">🎯</div>
-                    <div class="stat-value" id="practiceScore">--</div>
-                    <div class="stat-label">Practice Score</div>
-                    <div class="stat-sub">Latest Mock</div>
+                    <div class="stat-value" id="dailyNeeded">--</div>
+                    <div class="stat-label">Hrs/Day Needed</div>
+                    <div class="stat-sub" id="paceStatus">to hit goal</div>
+                </div>
+            </div>
+
+            <!-- Hours Pace Indicator -->
+            <div class="card">
+                <div class="card-title">📊 Study Hours Progress
+                    <span style="margin-left:auto;font-size:0.85rem;font-weight:500;color:var(--text-muted);">
+                        Goal: <span class="editable-value" id="hoursGoalDisplay" onclick="editHoursGoal()">300</span> hours
+                    </span>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-header">
+                        <span id="hoursProgressLabel">0 / 300 hours</span>
+                        <span id="hoursProgressPct">0%</span>
+                    </div>
+                    <div class="progress-bar" style="height:16px;">
+                        <div class="progress-fill" id="hoursProgressBar" style="width:0%;"></div>
+                    </div>
+                </div>
+                <div class="hours-indicator" id="paceIndicator" style="margin-top:0.75rem;">
+                    Loading pace...
                 </div>
             </div>
 
@@ -608,31 +462,16 @@
                 <div class="card">
                     <div class="card-title">📈 Weekly Study Progress</div>
                     <div class="progress-item">
-                        <div class="progress-header">
-                            <span>Study Hours Goal</span>
-                            <span id="weeklyHoursLabel">0/25 hrs</span>
-                        </div>
-                        <div class="progress-bar">
-                            <div class="progress-fill" id="weeklyHoursBar" style="width: 0%;"></div>
-                        </div>
+                        <div class="progress-header"><span>Study Hours Goal</span><span id="weeklyHoursLabel">0/25 hrs</span></div>
+                        <div class="progress-bar"><div class="progress-fill" id="weeklyHoursBar" style="width: 0%;"></div></div>
                     </div>
                     <div class="progress-item">
-                        <div class="progress-header">
-                            <span>Practice Questions</span>
-                            <span id="weeklyQuestionsLabel">0/150</span>
-                        </div>
-                        <div class="progress-bar">
-                            <div class="progress-fill green" id="weeklyQuestionsBar" style="width: 0%;"></div>
-                        </div>
+                        <div class="progress-header"><span>Practice Questions</span><span id="weeklyQuestionsLabel">0/150</span></div>
+                        <div class="progress-bar"><div class="progress-fill green" id="weeklyQuestionsBar" style="width: 0%;"></div></div>
                     </div>
                     <div class="progress-item">
-                        <div class="progress-header">
-                            <span>Topics Reviewed</span>
-                            <span id="weeklyTopicsLabel">0/5</span>
-                        </div>
-                        <div class="progress-bar">
-                            <div class="progress-fill peach" id="weeklyTopicsBar" style="width: 0%;"></div>
-                        </div>
+                        <div class="progress-header"><span>Topics Reviewed</span><span id="weeklyTopicsLabel">0/5</span></div>
+                        <div class="progress-bar"><div class="progress-fill peach" id="weeklyTopicsBar" style="width: 0%;"></div></div>
                     </div>
                     <div class="tip-card">
                         <div class="tip-title">💡 Study Tip of the Day</div>
@@ -644,26 +483,28 @@
             <!-- Data Input Forms -->
             <div class="grid-2">
                 <div class="card">
-                    <div class="card-title">📝 Log Study Session</div>
+                    <div class="card-title">📝 Log Study Hours</div>
                     <div class="mini-form">
-                        <input type="number" id="sessionHours" placeholder="Hours" min="0.5" max="12" step="0.5" style="width:80px">
+                        <input type="date" id="sessionDate" style="width:140px">
+                        <input type="number" id="sessionHours" placeholder="Hours" min="0.25" max="16" step="0.25" style="width:80px">
                         <select id="sessionSubject">
                             <option value="">Subject...</option>
-                            <option value="FSA">FSA</option>
-                            <option value="Equity">Equity</option>
-                            <option value="Fixed Income">Fixed Income</option>
                             <option value="Ethics">Ethics</option>
                             <option value="Quant">Quant</option>
+                            <option value="Economics">Economics</option>
+                            <option value="FSA">FSA</option>
+                            <option value="Corp Issuers">Corp Issuers</option>
+                            <option value="Fixed Income">Fixed Income</option>
                             <option value="Portfolio">Portfolio</option>
+                            <option value="Equity">Equity</option>
                             <option value="Derivatives">Derivatives</option>
                             <option value="Alt Investments">Alt Investments</option>
-                            <option value="Corp Issuers">Corp Issuers</option>
-                            <option value="Economics">Economics</option>
                             <option value="Review">Review</option>
                             <option value="Practice">Practice</option>
                         </select>
                         <button onclick="logStudySession()">Log ✨</button>
                     </div>
+                    <div class="hours-log" id="recentHoursLog" style="margin-top:0.75rem;"></div>
                 </div>
                 <div class="card">
                     <div class="card-title">🎯 Log Practice Questions</div>
@@ -672,18 +513,13 @@
                         <input type="number" id="pqCorrect" placeholder="Correct" min="0" style="width:80px">
                         <button onclick="logPracticeQuestions()">Log 📝</button>
                     </div>
-                </div>
-            </div>
-
-            <div class="grid-2">
-                <div class="card">
+                    <br>
                     <div class="card-title">📋 Log Mock Exam</div>
                     <div class="mini-form">
                         <input type="number" id="mockScore" placeholder="Score %" min="0" max="100" step="0.1" style="width:100px">
                         <button onclick="logMockExam()">Log 🎉</button>
                     </div>
                 </div>
-                <div></div>
             </div>
 
             <!-- Luna & Streak -->
@@ -710,157 +546,11 @@
 
             <div class="cute-alert">
                 <span class="cute-alert-icon">💡</span>
-                <span class="cute-alert-text">Pro Tip: Click any percentage to update it! Start with high-weight topics while you're fresh!</span>
+                <span class="cute-alert-text">Track each module: check off Mark Meldrum videos & Q-bank, then rate your confidence 1-5. Click a topic to expand!</span>
             </div>
 
-            <div class="grid-2">
-                <div class="card">
-                    <div class="card-title">📊 High Weight Topics (10-15%)</div>
-                    
-                    <div class="topic-card">
-                        <div class="topic-header">
-                            <span class="topic-name">📑 Financial Statement Analysis</span>
-                            <span class="topic-weight">10-15%</span>
-                        </div>
-                        <div class="topic-modules">Learning Modules 10-15 • Focus: Pension accounting, intercorporate investments</div>
-                        <div class="progress-bar" style="margin-top: 0.5rem;">
-                            <div class="progress-fill topic-bar" data-topic="Financial Statement Analysis" style="width: 0%;"></div>
-                        </div>
-                        <div style="text-align:right;margin-top:0.25rem;">
-                            <span class="editable-pct" data-topic="Financial Statement Analysis" onclick="editProgress(this)">0%</span>
-                        </div>
-                    </div>
-
-                    <div class="topic-card">
-                        <div class="topic-header">
-                            <span class="topic-name">📈 Equity Valuation</span>
-                            <span class="topic-weight">10-15%</span>
-                        </div>
-                        <div class="topic-modules">Learning Modules 20-25 • Focus: DCF, residual income, comparables</div>
-                        <div class="progress-bar" style="margin-top: 0.5rem;">
-                            <div class="progress-fill topic-bar" data-topic="Equity Valuation" style="width: 0%;"></div>
-                        </div>
-                        <div style="text-align:right;margin-top:0.25rem;">
-                            <span class="editable-pct" data-topic="Equity Valuation" onclick="editProgress(this)">0%</span>
-                        </div>
-                    </div>
-
-                    <div class="topic-card">
-                        <div class="topic-header">
-                            <span class="topic-name">💵 Fixed Income</span>
-                            <span class="topic-weight">10-15%</span>
-                        </div>
-                        <div class="topic-modules">Learning Modules 26-30 • Focus: Bond valuation, binomial trees</div>
-                        <div class="progress-bar" style="margin-top: 0.5rem;">
-                            <div class="progress-fill topic-bar" data-topic="Fixed Income" style="width: 0%;"></div>
-                        </div>
-                        <div style="text-align:right;margin-top:0.25rem;">
-                            <span class="editable-pct" data-topic="Fixed Income" onclick="editProgress(this)">0%</span>
-                        </div>
-                    </div>
-
-                    <div class="topic-card">
-                        <div class="topic-header">
-                            <span class="topic-name">⚖️ Ethics</span>
-                            <span class="topic-weight">10-15%</span>
-                        </div>
-                        <div class="topic-modules">Learning Modules 43-45 • Focus: Code & Standards application</div>
-                        <div class="progress-bar" style="margin-top: 0.5rem;">
-                            <div class="progress-fill topic-bar" data-topic="Ethics" style="width: 0%;"></div>
-                        </div>
-                        <div style="text-align:right;margin-top:0.25rem;">
-                            <span class="editable-pct" data-topic="Ethics" onclick="editProgress(this)">0%</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card">
-                    <div class="card-title">📋 Medium Weight Topics (5-10%)</div>
-
-                    <div class="topic-card">
-                        <div class="topic-header">
-                            <span class="topic-name">🔢 Quantitative Methods</span>
-                            <span class="topic-weight">5-10%</span>
-                        </div>
-                        <div class="topic-modules">Learning Modules 1-7 • Focus: Regression, time series</div>
-                        <div class="progress-bar" style="margin-top: 0.5rem;">
-                            <div class="progress-fill green topic-bar" data-topic="Quantitative Methods" style="width: 0%;"></div>
-                        </div>
-                        <div style="text-align:right;margin-top:0.25rem;">
-                            <span class="editable-pct" data-topic="Quantitative Methods" onclick="editProgress(this)">0%</span>
-                        </div>
-                    </div>
-
-                    <div class="topic-card">
-                        <div class="topic-header">
-                            <span class="topic-name">💼 Portfolio Management</span>
-                            <span class="topic-weight">5-15%</span>
-                        </div>
-                        <div class="topic-modules">Learning Modules 37-42 • Focus: Active management, risk models</div>
-                        <div class="progress-bar" style="margin-top: 0.5rem;">
-                            <div class="progress-fill green topic-bar" data-topic="Portfolio Management" style="width: 0%;"></div>
-                        </div>
-                        <div style="text-align:right;margin-top:0.25rem;">
-                            <span class="editable-pct" data-topic="Portfolio Management" onclick="editProgress(this)">0%</span>
-                        </div>
-                    </div>
-
-                    <div class="topic-card">
-                        <div class="topic-header">
-                            <span class="topic-name">📉 Derivatives</span>
-                            <span class="topic-weight">5-10%</span>
-                        </div>
-                        <div class="topic-modules">Learning Modules 31-32 • Focus: Pricing, valuation, strategies</div>
-                        <div class="progress-bar" style="margin-top: 0.5rem;">
-                            <div class="progress-fill peach topic-bar" data-topic="Derivatives" style="width: 0%;"></div>
-                        </div>
-                        <div style="text-align:right;margin-top:0.25rem;">
-                            <span class="editable-pct" data-topic="Derivatives" onclick="editProgress(this)">0%</span>
-                        </div>
-                    </div>
-
-                    <div class="topic-card">
-                        <div class="topic-header">
-                            <span class="topic-name">🏠 Alternative Investments</span>
-                            <span class="topic-weight">5-10%</span>
-                        </div>
-                        <div class="topic-modules">Learning Modules 33-36 • Focus: Real estate, PE valuation</div>
-                        <div class="progress-bar" style="margin-top: 0.5rem;">
-                            <div class="progress-fill peach topic-bar" data-topic="Alternative Investments" style="width: 0%;"></div>
-                        </div>
-                        <div style="text-align:right;margin-top:0.25rem;">
-                            <span class="editable-pct" data-topic="Alternative Investments" onclick="editProgress(this)">0%</span>
-                        </div>
-                    </div>
-
-                    <div class="topic-card">
-                        <div class="topic-header">
-                            <span class="topic-name">🏢 Corporate Issuers</span>
-                            <span class="topic-weight">5-10%</span>
-                        </div>
-                        <div class="topic-modules">Learning Modules 16-19 • Focus: Capital structure, M&A</div>
-                        <div class="progress-bar" style="margin-top: 0.5rem;">
-                            <div class="progress-fill peach topic-bar" data-topic="Corporate Issuers" style="width: 0%;"></div>
-                        </div>
-                        <div style="text-align:right;margin-top:0.25rem;">
-                            <span class="editable-pct" data-topic="Corporate Issuers" onclick="editProgress(this)">0%</span>
-                        </div>
-                    </div>
-
-                    <div class="topic-card">
-                        <div class="topic-header">
-                            <span class="topic-name">🌍 Economics</span>
-                            <span class="topic-weight">5-10%</span>
-                        </div>
-                        <div class="topic-modules">Learning Modules 8-9 • Focus: Currency exchange, growth</div>
-                        <div class="progress-bar" style="margin-top: 0.5rem;">
-                            <div class="progress-fill peach topic-bar" data-topic="Economics" style="width: 0%;"></div>
-                        </div>
-                        <div style="text-align:right;margin-top:0.25rem;">
-                            <span class="editable-pct" data-topic="Economics" onclick="editProgress(this)">0%</span>
-                        </div>
-                    </div>
-                </div>
+            <div id="topicsContainer">
+                <!-- Populated by JS -->
             </div>
         </section>
 
@@ -894,48 +584,32 @@
                 <div class="card">
                     <div class="card-title">📖 Recommended Study Order</div>
                     <table class="schedule-table">
-                        <thead>
-                            <tr><th>Order</th><th>Topic</th><th>Status</th></tr>
-                        </thead>
-                        <tbody id="studyOrderTable">
-                            <tr><td>1️⃣</td><td>Financial Statement Analysis</td><td><span class="status-badge status-not-started" data-topic-status="Financial Statement Analysis">Not Started</span></td></tr>
-                            <tr><td>2️⃣</td><td>Fixed Income</td><td><span class="status-badge status-not-started" data-topic-status="Fixed Income">Not Started</span></td></tr>
-                            <tr><td>3️⃣</td><td>Quantitative Methods</td><td><span class="status-badge status-not-started" data-topic-status="Quantitative Methods">Not Started</span></td></tr>
-                            <tr><td>4️⃣</td><td>Equity Valuation</td><td><span class="status-badge status-not-started" data-topic-status="Equity Valuation">Not Started</span></td></tr>
-                            <tr><td>5️⃣</td><td>Portfolio Management</td><td><span class="status-badge status-not-started" data-topic-status="Portfolio Management">Not Started</span></td></tr>
-                            <tr><td>6️⃣</td><td>Derivatives</td><td><span class="status-badge status-not-started" data-topic-status="Derivatives">Not Started</span></td></tr>
-                            <tr><td>7️⃣</td><td>Alternative Investments</td><td><span class="status-badge status-not-started" data-topic-status="Alternative Investments">Not Started</span></td></tr>
-                            <tr><td>8️⃣</td><td>Corporate Issuers</td><td><span class="status-badge status-not-started" data-topic-status="Corporate Issuers">Not Started</span></td></tr>
-                            <tr><td>9️⃣</td><td>Economics</td><td><span class="status-badge status-not-started" data-topic-status="Economics">Not Started</span></td></tr>
-                            <tr><td>🔟</td><td>Ethics (Save for Last!)</td><td><span class="status-badge status-not-started" data-topic-status="Ethics">Not Started</span></td></tr>
-                        </tbody>
+                        <thead><tr><th>Order</th><th>Topic</th><th>Status</th></tr></thead>
+                        <tbody id="studyOrderTable"></tbody>
                     </table>
                 </div>
-
                 <div class="card">
                     <div class="card-title">🗓️ This Week's Study Plan</div>
                     <div class="week-grid">
-                        <div class="day-card"><div class="day-name">Mon</div><div class="day-hours">3h</div><div style="font-size: 0.75rem; color: var(--text-muted);">FSA</div></div>
-                        <div class="day-card"><div class="day-name">Tue</div><div class="day-hours">3h</div><div style="font-size: 0.75rem; color: var(--text-muted);">FSA</div></div>
-                        <div class="day-card"><div class="day-name">Wed</div><div class="day-hours">2.5h</div><div style="font-size: 0.75rem; color: var(--text-muted);">Quant</div></div>
-                        <div class="day-card today"><div class="day-name">Thu</div><div class="day-hours">3h</div><div style="font-size: 0.75rem;">Practice</div></div>
-                        <div class="day-card"><div class="day-name">Fri</div><div class="day-hours">2h</div><div style="font-size: 0.75rem; color: var(--text-muted);">Review</div></div>
-                        <div class="day-card"><div class="day-name">Sat</div><div class="day-hours">4h</div><div style="font-size: 0.75rem; color: var(--text-muted);">Mock</div></div>
-                        <div class="day-card"><div class="day-name">Sun</div><div class="day-hours">2h</div><div style="font-size: 0.75rem; color: var(--text-muted);">Light</div></div>
+                        <div class="day-card"><div class="day-name">Mon</div><div class="day-hours">3h</div><div style="font-size:0.75rem;color:var(--text-muted);">FSA</div></div>
+                        <div class="day-card"><div class="day-name">Tue</div><div class="day-hours">3h</div><div style="font-size:0.75rem;color:var(--text-muted);">FSA</div></div>
+                        <div class="day-card"><div class="day-name">Wed</div><div class="day-hours">2.5h</div><div style="font-size:0.75rem;color:var(--text-muted);">Quant</div></div>
+                        <div class="day-card today"><div class="day-name">Thu</div><div class="day-hours">3h</div><div style="font-size:0.75rem;">Practice</div></div>
+                        <div class="day-card"><div class="day-name">Fri</div><div class="day-hours">2h</div><div style="font-size:0.75rem;color:var(--text-muted);">Review</div></div>
+                        <div class="day-card"><div class="day-name">Sat</div><div class="day-hours">4h</div><div style="font-size:0.75rem;color:var(--text-muted);">Mock</div></div>
+                        <div class="day-card"><div class="day-name">Sun</div><div class="day-hours">2h</div><div style="font-size:0.75rem;color:var(--text-muted);">Light</div></div>
                     </div>
-                    <div style="text-align: center; margin-top: 1rem; color: var(--text-muted);">
-                        <strong>Weekly Target:</strong> 20 hours 📚
-                    </div>
+                    <div style="text-align:center;margin-top:1rem;color:var(--text-muted);"><strong>Weekly Target:</strong> 20 hours 📚</div>
                 </div>
             </div>
 
             <div class="card">
                 <div class="card-title">🎯 Key Milestones</div>
                 <div class="grid-4">
-                    <div class="stat-card"><div class="stat-icon">📚</div><div style="font-weight: 700; color: var(--pink-dark);">March 15</div><div style="font-size: 0.85rem; color: var(--text-muted);">Complete First Pass</div></div>
-                    <div class="stat-card"><div class="stat-icon">📝</div><div style="font-weight: 700; color: var(--pink-dark);">April 1</div><div style="font-size: 0.85rem; color: var(--text-muted);">Start Mock Exams</div></div>
-                    <div class="stat-card"><div class="stat-icon">🔄</div><div style="font-weight: 700; color: var(--pink-dark);">April 15</div><div style="font-size: 0.85rem; color: var(--text-muted);">Complete Review</div></div>
-                    <div class="stat-card"><div class="stat-icon">🎉</div><div style="font-weight: 700; color: var(--pink-dark);">May 19</div><div style="font-size: 0.85rem; color: var(--text-muted);">EXAM DAY! 🌟</div></div>
+                    <div class="stat-card"><div class="stat-icon">📚</div><div style="font-weight:700;color:var(--pink-dark);">March 15</div><div style="font-size:0.85rem;color:var(--text-muted);">Complete First Pass</div></div>
+                    <div class="stat-card"><div class="stat-icon">📝</div><div style="font-weight:700;color:var(--pink-dark);">April 1</div><div style="font-size:0.85rem;color:var(--text-muted);">Start Mock Exams</div></div>
+                    <div class="stat-card"><div class="stat-icon">🔄</div><div style="font-weight:700;color:var(--pink-dark);">April 15</div><div style="font-size:0.85rem;color:var(--text-muted);">Complete Review</div></div>
+                    <div class="stat-card"><div class="stat-icon">🎉</div><div style="font-weight:700;color:var(--pink-dark);">May 19</div><div style="font-size:0.85rem;color:var(--text-muted);">EXAM DAY! 🌟</div></div>
                 </div>
             </div>
         </section>
@@ -946,54 +620,39 @@
 
             <div class="grid-2">
                 <div class="card">
-                    <div class="card-title">📈 Overall Progress</div>
-                    <div style="text-align: center; padding: 1rem;">
-                        <div style="font-size: 4rem; font-weight: 700; color: var(--pink-dark);" id="overallPct">0%</div>
-                        <div style="color: var(--text-muted);">of curriculum completed</div>
+                    <div class="card-title">📈 Overall Module Progress</div>
+                    <div style="text-align:center;padding:1rem;">
+                        <div style="font-size:4rem;font-weight:700;color:var(--pink-dark);" id="overallPct">0%</div>
+                        <div style="color:var(--text-muted);">of modules at confidence ≥ 4</div>
                     </div>
-                    <div class="progress-bar" style="height: 20px;">
-                        <div class="progress-fill" id="overallBar" style="width: 0%;"></div>
+                    <div class="progress-bar" style="height:20px;">
+                        <div class="progress-fill" id="overallBar" style="width:0%;"></div>
                     </div>
-                    <div style="display: flex; justify-content: space-between; margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-muted);">
+                    <div style="display:flex;justify-content:space-between;margin-top:0.5rem;font-size:0.85rem;color:var(--text-muted);">
                         <span id="modulesLabel">0 of 45 Learning Modules</span>
-                        <span>Goal: 100% by April 15</span>
+                        <span>Goal: All confident by exam</span>
                     </div>
                 </div>
 
                 <div class="card">
                     <div class="card-title">🎯 Practice Question Stats</div>
                     <div class="progress-item">
-                        <div class="progress-header">
-                            <span>Questions Attempted</span>
-                            <span id="totalQuestionsLabel">0/2000</span>
-                        </div>
-                        <div class="progress-bar">
-                            <div class="progress-fill" id="totalQuestionsBar" style="width: 0%;"></div>
-                        </div>
+                        <div class="progress-header"><span>Questions Attempted</span><span id="totalQuestionsLabel">0/2000</span></div>
+                        <div class="progress-bar"><div class="progress-fill" id="totalQuestionsBar" style="width:0%;"></div></div>
                     </div>
                     <div class="progress-item">
-                        <div class="progress-header">
-                            <span>Accuracy Rate</span>
-                            <span id="accuracyLabel">0%</span>
-                        </div>
-                        <div class="progress-bar">
-                            <div class="progress-fill green" id="accuracyBar" style="width: 0%;"></div>
-                        </div>
+                        <div class="progress-header"><span>Accuracy Rate</span><span id="accuracyLabel">0%</span></div>
+                        <div class="progress-bar"><div class="progress-fill green" id="accuracyBar" style="width:0%;"></div></div>
                     </div>
                     <div class="progress-item">
-                        <div class="progress-header">
-                            <span>Mock Exams Completed</span>
-                            <span id="mocksLabel">0/6</span>
-                        </div>
-                        <div class="progress-bar">
-                            <div class="progress-fill peach" id="mocksBar" style="width: 0%;"></div>
-                        </div>
+                        <div class="progress-header"><span>Mock Exams Completed</span><span id="mocksLabel">0/6</span></div>
+                        <div class="progress-bar"><div class="progress-fill peach" id="mocksBar" style="width:0%;"></div></div>
                     </div>
                 </div>
             </div>
 
             <div class="card">
-                <div class="card-title">📚 Topic Progress Breakdown</div>
+                <div class="card-title">📚 Topic Confidence Breakdown</div>
                 <div class="grid-2" id="topicProgressBreakdown">
                     <!-- Populated by JS -->
                 </div>
@@ -1004,7 +663,7 @@
         <section class="section" id="motivation">
             <h2 class="section-title">💪 Motivation Station</h2>
 
-            <div class="luna-card" style="margin-bottom: 1.5rem;">
+            <div class="luna-card" style="margin-bottom:1.5rem;">
                 <div class="luna-emoji">🐱✨</div>
                 <div class="luna-name">Luna the Grey Tabby</div>
                 <div class="luna-message">"Hillary, remember that every expert was once a beginner! I believe in you - now let's conquer those vignettes! Purr purr 💕"</div>
@@ -1014,29 +673,26 @@
                 <div class="card">
                     <div class="card-title">🌟 Daily Affirmations</div>
                     <ul class="checklist">
-                        <li class="checklist-item" style="background: var(--mint);"><span style="font-size: 1.5rem;">💖</span><label>I am capable of passing the CFA Level 2 exam</label></li>
-                        <li class="checklist-item" style="background: var(--lavender);"><span style="font-size: 1.5rem;">🌸</span><label>Every hour I study brings me closer to success</label></li>
-                        <li class="checklist-item" style="background: var(--peach);"><span style="font-size: 1.5rem;">⭐</span><label>I embrace challenges as opportunities to grow</label></li>
-                        <li class="checklist-item" style="background: var(--pink-soft);"><span style="font-size: 1.5rem;">🦋</span><label>My dedication will lead to my success</label></li>
+                        <li class="checklist-item" style="background:var(--mint);"><span style="font-size:1.5rem;">💖</span><label>I am capable of passing the CFA Level 2 exam</label></li>
+                        <li class="checklist-item" style="background:var(--lavender);"><span style="font-size:1.5rem;">🌸</span><label>Every hour I study brings me closer to success</label></li>
+                        <li class="checklist-item" style="background:var(--peach);"><span style="font-size:1.5rem;">⭐</span><label>I embrace challenges as opportunities to grow</label></li>
+                        <li class="checklist-item" style="background:var(--pink-soft);"><span style="font-size:1.5rem;">🦋</span><label>My dedication will lead to my success</label></li>
                     </ul>
                 </div>
-
                 <div class="card">
                     <div class="card-title">🏆 Achievement Badges</div>
-                    <div class="grid-3" style="gap: 1rem;" id="achievementGrid">
-                        <!-- Populated by JS -->
-                    </div>
+                    <div class="grid-3" style="gap:1rem;" id="achievementGrid"></div>
                 </div>
             </div>
 
             <div class="card">
                 <div class="card-title">💬 Inspiring Quotes</div>
                 <div class="grid-2">
-                    <div class="quote-card" style="margin-bottom: 0;">
+                    <div class="quote-card" style="margin-bottom:0;">
                         <div class="quote-text">"The only way to do great work is to love what you do."</div>
                         <div class="quote-author">— Steve Jobs 🍎</div>
                     </div>
-                    <div class="quote-card" style="margin-bottom: 0; background: linear-gradient(135deg, var(--mint-dark) 0%, #20c997 100%);">
+                    <div class="quote-card" style="margin-bottom:0;background:linear-gradient(135deg,var(--mint-dark) 0%,#20c997 100%);">
                         <div class="quote-text">"Believe you can and you're halfway there."</div>
                         <div class="quote-author">— Theodore Roosevelt 🌟</div>
                     </div>
@@ -1045,7 +701,7 @@
 
             <div class="card">
                 <div class="card-title">🧘 Self-Care Reminders</div>
-                <div class="cute-alert" style="background: linear-gradient(135deg, var(--pink-soft) 0%, var(--lavender) 100%); border-color: var(--pink-main);">
+                <div class="cute-alert" style="background:linear-gradient(135deg,var(--pink-soft) 0%,var(--lavender) 100%);border-color:var(--pink-main);">
                     <span class="cute-alert-icon">💝</span>
                     <span class="cute-alert-text">Remember: Taking breaks and caring for yourself is part of successful studying! Luna approves of nap breaks 🐱💤</span>
                 </div>
@@ -1058,11 +714,10 @@
             </div>
         </section>
 
-        <!-- Footer -->
         <div class="footer-luna">
             <div class="cat">🐱</div>
             <div><strong>Luna & Hillary</strong> • CFA Level 2 Journey 2026</div>
-            <div style="margin-top: 0.5rem;">Made with 💕 • You've got this! ✨</div>
+            <div style="margin-top:0.5rem;">Made with 💕 • You've got this! ✨</div>
         </div>
     </main>
 </div>
@@ -1076,21 +731,129 @@ const SUPABASE_KEY = 'sb_publishable_0Jh8jn436eDUCkbSbEqRPQ_L5dNyBFR';
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let currentUser = null;
+let userSettings = { exam_date: '2026-05-19', total_hours_goal: 300 };
 
-const ALL_TOPICS = [
-    'Financial Statement Analysis', 'Equity Valuation', 'Fixed Income', 'Ethics',
-    'Quantitative Methods', 'Portfolio Management', 'Derivatives',
-    'Alternative Investments', 'Corporate Issuers', 'Economics'
+// ============================================================
+// CFA L2 Curriculum Data
+// ============================================================
+const CFA_TOPICS = [
+    {
+        name: 'Ethics', emoji: '⚖️', weight: '10-15%',
+        modules: [
+            'Code of Ethics and Standards of Professional Conduct',
+            'Guidance for Standards I-VII',
+            'Application of the Code and Standards: Level II'
+        ]
+    },
+    {
+        name: 'Quantitative Methods', emoji: '🔢', weight: '5-10%',
+        modules: [
+            'Basics of Multiple Regression and Underlying Assumptions',
+            'Evaluating Regression Model Fit and Interpreting Model Results',
+            'Model Misspecification',
+            'Extensions of Multiple Regression',
+            'Time-Series Analysis',
+            'Machine Learning',
+            'Big Data Projects'
+        ]
+    },
+    {
+        name: 'Economics', emoji: '🌍', weight: '5-10%',
+        modules: [
+            'Currency Exchange Rates: Understanding Equilibrium Value',
+            'Economic Growth'
+        ]
+    },
+    {
+        name: 'Financial Statement Analysis', emoji: '📑', weight: '10-15%',
+        modules: [
+            'Intercorporate Investments',
+            'Employee Compensation: Post Employment and Share-based',
+            'Multinational Operations',
+            'Analysis of Financial Institutions',
+            'Evaluating the Quality of Financial Reports',
+            'Integration of Financial Statement Analysis Techniques'
+        ]
+    },
+    {
+        name: 'Corporate Issuers', emoji: '🏢', weight: '5-10%',
+        modules: [
+            'Analysis of Dividends and Share Repurchases',
+            'Environmental, Social, and Governance (ESG) Considerations in Investment Analysis',
+            'Cost of Capital: Advanced Topics',
+            'Corporate Restructuring'
+        ]
+    },
+    {
+        name: 'Fixed Income', emoji: '💵', weight: '10-15%',
+        modules: [
+            'The Term Structure and Interest Rate Dynamics',
+            'The Arbitrage-Free Valuation Framework',
+            'Valuation and Analysis of Bonds with Embedded Options',
+            'Credit Analysis Models',
+            'Credit Default Swaps'
+        ]
+    },
+    {
+        name: 'Portfolio Management', emoji: '💼', weight: '10-15%',
+        modules: [
+            'Economics and Investment Markets',
+            'Analysis of Active Portfolio Management',
+            'Exchange-Traded Funds: Mechanics and Applications',
+            'Using Multifactor Models',
+            'Measuring and Managing Market Risk',
+            'Backtesting and Simulation'
+        ]
+    },
+    {
+        name: 'Equity Valuation', emoji: '📈', weight: '10-15%',
+        modules: [
+            'Equity Valuation: Applications and Processes',
+            'Discounted Dividend Valuation',
+            'Free Cash Flow Valuation',
+            'Market-Based Valuation: Price and Enterprise Value Multiples',
+            'Residual Income Valuation',
+            'Private Company Valuation'
+        ]
+    },
+    {
+        name: 'Derivatives', emoji: '📉', weight: '5-10%',
+        modules: [
+            'Pricing and Valuation of Forward Commitments',
+            'Valuation of Contingent Claims'
+        ]
+    },
+    {
+        name: 'Alternative Investments', emoji: '🏠', weight: '5-10%',
+        modules: [
+            'Introduction to Commodities and Commodity Derivatives',
+            'Overview of Types of Real Estate Investment',
+            'Investments in Real Estate Through Publicly Traded Securities',
+            'Hedge Fund Strategies'
+        ]
+    }
 ];
 
+const TOTAL_MODULES = CFA_TOPICS.reduce((a, t) => a + t.modules.length, 0); // 45
+
+const ALL_TOPIC_NAMES = CFA_TOPICS.map(t => t.name);
+
+const CONF_LABELS = { 1: 'Not Started', 2: 'Needs Review', 3: 'Getting There', 4: 'Comfortable', 5: 'Confident' };
+
 const BADGES = [
-    { id: 'first_chapter', emoji: '📚', name: 'First Chapter', check: (d) => Object.values(d.topics).some(v => v > 0) },
+    { id: 'first_chapter', emoji: '📚', name: 'First Chapter', check: (d) => d.anyConfidence },
     { id: '7_day_streak', emoji: '🔥', name: '7 Day Streak', check: (d) => d.streak >= 7 },
     { id: '100_questions', emoji: '🎯', name: '100 Questions', check: (d) => d.totalAttempted >= 100 },
     { id: 'first_mock', emoji: '📝', name: 'First Mock', check: (d) => d.mockCount >= 1 },
     { id: '70_score', emoji: '💯', name: '70%+ Score', check: (d) => d.bestMock >= 70 },
+    { id: '10_hours', emoji: '⏰', name: '10 Hours', check: (d) => d.totalHours >= 10 },
+    { id: '50_hours', emoji: '🌟', name: '50 Hours', check: (d) => d.totalHours >= 50 },
     { id: 'cfa_pass', emoji: '👑', name: 'CFA L2 Pass', check: () => false },
 ];
+
+// In-memory caches
+let taskCache = {};   // key: "module|type" -> bool
+let confCache = {};   // key: module -> level
 
 // ============================================================
 // Auth
@@ -1100,9 +863,7 @@ let isSignUp = false;
 function toggleAuthMode() {
     isSignUp = !isSignUp;
     document.getElementById('loginBtn').textContent = isSignUp ? 'Sign Up' : 'Sign In';
-    document.getElementById('authToggle').textContent = isSignUp
-        ? 'Already have an account? Sign In'
-        : "Don't have an account? Sign Up";
+    document.getElementById('authToggle').textContent = isSignUp ? 'Already have an account? Sign In' : "Don't have an account? Sign Up";
     document.getElementById('loginError').style.display = 'none';
 }
 
@@ -1111,29 +872,19 @@ async function handleAuth() {
     const password = document.getElementById('loginPassword').value;
     const errEl = document.getElementById('loginError');
     errEl.style.display = 'none';
-
     if (!email || !password) { errEl.textContent = 'Please fill in all fields'; errEl.style.display = 'block'; return; }
-
     try {
-        let result;
-        if (isSignUp) {
-            result = await sb.auth.signUp({ email, password });
-        } else {
-            result = await sb.auth.signInWithPassword({ email, password });
-        }
+        let result = isSignUp
+            ? await sb.auth.signUp({ email, password })
+            : await sb.auth.signInWithPassword({ email, password });
         if (result.error) { errEl.textContent = result.error.message; errEl.style.display = 'block'; return; }
         if (isSignUp && result.data?.user && !result.data.session) {
             errEl.textContent = 'Check your email to confirm your account!';
-            errEl.style.display = 'block';
-            errEl.style.color = '#38d9a9';
-            return;
+            errEl.style.display = 'block'; errEl.style.color = '#38d9a9'; return;
         }
         currentUser = result.data.user;
         showApp();
-    } catch (e) {
-        errEl.textContent = 'Something went wrong. Try again.';
-        errEl.style.display = 'block';
-    }
+    } catch (e) { errEl.textContent = 'Something went wrong. Try again.'; errEl.style.display = 'block'; }
 }
 
 async function handleLogout() {
@@ -1143,17 +894,14 @@ async function handleLogout() {
     document.getElementById('appContainer').style.display = 'none';
 }
 
-// Check existing session on load
 sb.auth.getSession().then(({ data: { session } }) => {
-    if (session?.user) {
-        currentUser = session.user;
-        showApp();
-    }
+    if (session?.user) { currentUser = session.user; showApp(); }
 });
 
 function showApp() {
     document.getElementById('loginScreen').style.display = 'none';
     document.getElementById('appContainer').style.display = 'block';
+    document.getElementById('sessionDate').value = todayStr();
     initApp();
 }
 
@@ -1170,10 +918,72 @@ document.querySelectorAll('.nav-btn').forEach(btn => {
 });
 
 // ============================================================
+// Helpers
+// ============================================================
+function todayStr() { return new Date().toISOString().split('T')[0]; }
+function weekStart() {
+    const d = new Date(); const day = d.getDay();
+    const diff = d.getDate() - day + (day === 0 ? -6 : 1);
+    return new Date(d.setDate(diff)).toISOString().split('T')[0];
+}
+
+// ============================================================
+// User Settings (exam date, hours goal)
+// ============================================================
+async function loadUserSettings() {
+    if (!currentUser) return;
+    const { data } = await sb.from('user_settings').select('*').eq('user_id', currentUser.id).single();
+    if (data) {
+        userSettings.exam_date = data.exam_date;
+        userSettings.total_hours_goal = data.total_hours_goal;
+    }
+    applySettings();
+}
+
+function applySettings() {
+    const ed = new Date(userSettings.exam_date + 'T09:00:00');
+    const formatted = ed.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    document.getElementById('examDateLabel').textContent = `Exam Day: ${formatted}`;
+    document.getElementById('hoursGoalDisplay').textContent = userSettings.total_hours_goal;
+    document.getElementById('hoursGoalSub').textContent = `of ${userSettings.total_hours_goal} goal`;
+    updateCountdown();
+}
+
+async function saveUserSettings() {
+    if (!currentUser) return;
+    await sb.from('user_settings').upsert({
+        user_id: currentUser.id,
+        exam_date: userSettings.exam_date,
+        total_hours_goal: userSettings.total_hours_goal,
+        updated_at: new Date().toISOString()
+    }, { onConflict: 'user_id' });
+}
+
+function editExamDate() {
+    const val = prompt('Enter exam date (YYYY-MM-DD):', userSettings.exam_date);
+    if (!val || !/^\d{4}-\d{2}-\d{2}$/.test(val)) return;
+    userSettings.exam_date = val;
+    saveUserSettings();
+    applySettings();
+    updateHoursTracker();
+}
+
+function editHoursGoal() {
+    const val = prompt('Enter total study hours goal:', userSettings.total_hours_goal);
+    if (!val) return;
+    const num = parseInt(val);
+    if (isNaN(num) || num < 1) return;
+    userSettings.total_hours_goal = num;
+    saveUserSettings();
+    applySettings();
+    updateHoursTracker();
+}
+
+// ============================================================
 // Countdown
 // ============================================================
 function updateCountdown() {
-    const examDate = new Date('2026-05-19T09:00:00');
+    const examDate = new Date(userSettings.exam_date + 'T09:00:00');
     const now = new Date();
     const diff = examDate - now;
     if (diff > 0) {
@@ -1183,10 +993,10 @@ function updateCountdown() {
         const mos = Math.floor(totalDays / 30);
         document.getElementById('daysLeft').textContent = totalDays;
         document.getElementById('headerCountdown').textContent = `${totalDays} days to go! 💪`;
-        document.getElementById('months').textContent = mos;
-        document.getElementById('weeks').textContent = wks;
-        document.getElementById('days').textContent = totalDays % 7;
-        document.getElementById('hours').textContent = hrs;
+        if (document.getElementById('months')) document.getElementById('months').textContent = mos;
+        if (document.getElementById('weeks')) document.getElementById('weeks').textContent = wks;
+        if (document.getElementById('days')) document.getElementById('days').textContent = totalDays % 7;
+        if (document.getElementById('hours')) document.getElementById('hours').textContent = hrs;
     }
 }
 
@@ -1203,22 +1013,9 @@ const lunaMessages = [
     "Luna says: Take a stretch break! 🐱💕",
     "Every CFA charterholder started exactly where you are now! Keep going! 🌟"
 ];
-
 function rotateLunaMessage() {
     const el = document.getElementById('lunaMessage');
     if (el) el.textContent = `"${lunaMessages[Math.floor(Math.random() * lunaMessages.length)]}"`;
-}
-
-// ============================================================
-// Data Helpers
-// ============================================================
-function todayStr() { return new Date().toISOString().split('T')[0]; }
-
-function weekStart() {
-    const d = new Date();
-    const day = d.getDay();
-    const diff = d.getDate() - day + (day === 0 ? -6 : 1);
-    return new Date(d.setDate(diff)).toISOString().split('T')[0];
 }
 
 // ============================================================
@@ -1226,164 +1023,270 @@ function weekStart() {
 // ============================================================
 async function toggleGoal(cb) {
     const item = cb.closest('.checklist-item');
-    if (cb.checked) item.classList.add('checked');
-    else item.classList.remove('checked');
-
+    if (cb.checked) item.classList.add('checked'); else item.classList.remove('checked');
     if (!currentUser) return;
-    const goalId = cb.dataset.goal;
-    const date = todayStr();
-
     await sb.from('study_goals').upsert({
-        user_id: currentUser.id,
-        date,
-        goal_id: goalId,
-        checked: cb.checked
+        user_id: currentUser.id, date: todayStr(), goal_id: cb.dataset.goal, checked: cb.checked
     }, { onConflict: 'user_id,date,goal_id' });
 }
 
 async function loadGoals() {
     if (!currentUser) return;
-    const { data } = await sb.from('study_goals')
-        .select('goal_id,checked')
-        .eq('user_id', currentUser.id)
-        .eq('date', todayStr());
-
-    if (data) {
-        data.forEach(g => {
-            const cb = document.querySelector(`[data-goal="${g.goal_id}"]`);
-            if (cb) {
-                cb.checked = g.checked;
-                if (g.checked) cb.closest('.checklist-item')?.classList.add('checked');
-                else cb.closest('.checklist-item')?.classList.remove('checked');
-            }
-        });
-    }
+    const { data } = await sb.from('study_goals').select('goal_id,checked').eq('user_id', currentUser.id).eq('date', todayStr());
+    if (data) data.forEach(g => {
+        const cb = document.querySelector(`[data-goal="${g.goal_id}"]`);
+        if (cb) { cb.checked = g.checked; if (g.checked) cb.closest('.checklist-item')?.classList.add('checked'); }
+    });
 }
 
 // ============================================================
-// Topic Progress
+// Study Topics - Render Accordions
 // ============================================================
-async function loadTopicProgress() {
-    if (!currentUser) return {};
-    const { data } = await sb.from('topic_progress')
-        .select('topic_name,percentage')
-        .eq('user_id', currentUser.id);
+function renderTopics() {
+    const container = document.getElementById('topicsContainer');
+    container.innerHTML = CFA_TOPICS.map((topic, ti) => {
+        const moduleHtml = topic.modules.map((mod, mi) => {
+            const key = mod;
+            const vidChecked = taskCache[key + '|meldrum_video'] ? 'checked' : '';
+            const qbChecked = taskCache[key + '|qbank'] ? 'checked' : '';
+            const conf = confCache[key] || 0;
+            return `<div class="module-item">
+                <div class="module-name">${mi + 1}. ${mod}</div>
+                <div class="module-controls">
+                    <label class="module-checkbox">
+                        <input type="checkbox" ${vidChecked} onchange="toggleTask('${esc(key)}','meldrum_video',this.checked)">
+                        🎬 Mark Meldrum
+                    </label>
+                    <label class="module-checkbox">
+                        <input type="checkbox" ${qbChecked} onchange="toggleTask('${esc(key)}','qbank',this.checked)">
+                        📝 Q-bank
+                    </label>
+                    <div style="display:flex;align-items:center;gap:0.25rem;">
+                        <span style="font-size:0.75rem;color:var(--text-muted);">Confidence:</span>
+                        <div class="confidence-btns">
+                            ${[1,2,3,4,5].map(n =>
+                                `<button class="conf-btn ${conf === n ? 'active-' + n : ''}" onclick="setConfidence('${esc(key)}',${n})" title="${CONF_LABELS[n]}">${n}</button>`
+                            ).join('')}
+                        </div>
+                        <span class="conf-label">${conf > 0 ? CONF_LABELS[conf] : ''}</span>
+                    </div>
+                </div>
+            </div>`;
+        }).join('');
 
-    const topics = {};
-    ALL_TOPICS.forEach(t => topics[t] = 0);
-    if (data) data.forEach(d => topics[d.topic_name] = d.percentage);
+        // Compute topic progress
+        const topicConf = topic.modules.map(m => confCache[m] || 0);
+        const avgConf = topicConf.length ? topicConf.reduce((a,b) => a+b, 0) / topicConf.length : 0;
+        const pct = Math.round((avgConf / 5) * 100);
+        const tasksTotal = topic.modules.length * 2;
+        const tasksDone = topic.modules.reduce((a, m) => a + (taskCache[m+'|meldrum_video'] ? 1 : 0) + (taskCache[m+'|qbank'] ? 1 : 0), 0);
 
-    // Update topic bars and percentage labels
-    document.querySelectorAll('.topic-bar').forEach(bar => {
-        const topic = bar.dataset.topic;
-        if (topics[topic] !== undefined) bar.style.width = topics[topic] + '%';
-    });
-    document.querySelectorAll('.editable-pct').forEach(el => {
-        const topic = el.dataset.topic;
-        if (topics[topic] !== undefined) el.textContent = topics[topic] + '%';
-    });
-
-    // Update topic status badges in schedule
-    document.querySelectorAll('[data-topic-status]').forEach(badge => {
-        const topic = badge.dataset.topicStatus;
-        const pct = topics[topic] || 0;
-        badge.className = 'status-badge';
-        if (pct === 0) { badge.classList.add('status-not-started'); badge.textContent = 'Not Started'; }
-        else if (pct >= 100) { badge.classList.add('status-complete'); badge.textContent = 'Complete ✨'; }
-        else if (pct >= 50) { badge.classList.add('status-review'); badge.textContent = 'In Review'; }
-        else { badge.classList.add('status-in-progress'); badge.textContent = 'In Progress'; }
-    });
-
-    // Overall progress
-    const avg = Math.round(Object.values(topics).reduce((a, b) => a + b, 0) / ALL_TOPICS.length);
-    document.getElementById('overallPct').textContent = avg + '%';
-    document.getElementById('overallBar').style.width = avg + '%';
-    const modulesComplete = Math.round(avg / 100 * 45);
-    document.getElementById('modulesLabel').textContent = `${modulesComplete} of 45 Learning Modules`;
-
-    // Topics complete count
-    const complete = Object.values(topics).filter(v => v >= 100).length;
-    document.getElementById('topicsComplete').textContent = `${complete}/10`;
-
-    // Build progress breakdown in progress section
-    buildTopicBreakdown(topics);
-
-    return topics;
+        return `<div class="topic-accordion">
+            <div class="topic-accordion-header" onclick="toggleAccordion(this)">
+                <div class="topic-accordion-left">
+                    <span class="topic-accordion-arrow">▶</span>
+                    <span class="topic-name">${topic.emoji} ${topic.name}</span>
+                    <span class="topic-meta">${topic.modules.length} modules • ${tasksDone}/${tasksTotal} tasks</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:0.75rem;">
+                    <div style="width:80px;">
+                        <div class="progress-bar" style="height:8px;"><div class="progress-fill" style="width:${pct}%;"></div></div>
+                    </div>
+                    <span class="topic-weight">${topic.weight}</span>
+                </div>
+            </div>
+            <div class="topic-accordion-body">${moduleHtml}</div>
+        </div>`;
+    }).join('');
 }
 
-function buildTopicBreakdown(topics) {
+function esc(s) { return s.replace(/'/g, "\\'").replace(/"/g, '&quot;'); }
+
+function toggleAccordion(header) {
+    header.classList.toggle('open');
+    header.nextElementSibling.classList.toggle('open');
+}
+
+async function toggleTask(moduleName, taskType, checked) {
+    taskCache[moduleName + '|' + taskType] = checked;
+    if (!currentUser) return;
+    await sb.from('subtopic_tasks').upsert({
+        user_id: currentUser.id, module_name: moduleName, task_type: taskType, checked, updated_at: new Date().toISOString()
+    }, { onConflict: 'user_id,module_name,task_type' });
+    renderTopics();
+    updateOverallProgress();
+    checkAchievements();
+}
+
+async function setConfidence(moduleName, level) {
+    confCache[moduleName] = level;
+    if (!currentUser) return;
+    await sb.from('subtopic_confidence').upsert({
+        user_id: currentUser.id, module_name: moduleName, confidence_level: level, updated_at: new Date().toISOString()
+    }, { onConflict: 'user_id,module_name' });
+    renderTopics();
+    updateOverallProgress();
+    updateStudyOrder();
+    checkAchievements();
+}
+
+async function loadModuleData() {
+    if (!currentUser) return;
+    taskCache = {};
+    confCache = {};
+    const [tasksRes, confRes] = await Promise.all([
+        sb.from('subtopic_tasks').select('module_name,task_type,checked').eq('user_id', currentUser.id),
+        sb.from('subtopic_confidence').select('module_name,confidence_level').eq('user_id', currentUser.id)
+    ]);
+    if (tasksRes.data) tasksRes.data.forEach(r => { if (r.checked) taskCache[r.module_name + '|' + r.task_type] = true; });
+    if (confRes.data) confRes.data.forEach(r => confCache[r.module_name] = r.confidence_level);
+}
+
+function updateOverallProgress() {
+    // Count modules with confidence >= 4
+    const allMods = CFA_TOPICS.flatMap(t => t.modules);
+    const comfortable = allMods.filter(m => (confCache[m] || 0) >= 4).length;
+    const pct = Math.round((comfortable / TOTAL_MODULES) * 100);
+    document.getElementById('overallPct').textContent = pct + '%';
+    document.getElementById('overallBar').style.width = pct + '%';
+    document.getElementById('modulesLabel').textContent = `${comfortable} of ${TOTAL_MODULES} Learning Modules at confidence ≥ 4`;
+
+    // Topics complete = all modules in topic at confidence >= 4
+    const topicsComplete = CFA_TOPICS.filter(t => t.modules.every(m => (confCache[m] || 0) >= 4)).length;
+    document.getElementById('topicsComplete').textContent = `${topicsComplete}/${CFA_TOPICS.length}`;
+
+    // Breakdown
+    buildTopicBreakdown();
+}
+
+function buildTopicBreakdown() {
     const container = document.getElementById('topicProgressBreakdown');
-    const half = Math.ceil(ALL_TOPICS.length / 2);
+    const half = Math.ceil(CFA_TOPICS.length / 2);
     let html = '<div>';
-    ALL_TOPICS.slice(0, half).forEach(t => {
-        const pct = topics[t] || 0;
-        html += `<div class="progress-item"><div class="progress-header"><span>${t}</span><span>${pct}%</span></div><div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div></div>`;
+    CFA_TOPICS.slice(0, half).forEach(t => {
+        const avgConf = t.modules.reduce((a, m) => a + (confCache[m] || 0), 0) / t.modules.length;
+        const pct = Math.round((avgConf / 5) * 100);
+        html += `<div class="progress-item"><div class="progress-header"><span>${t.emoji} ${t.name}</span><span>${pct}%</span></div><div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div></div>`;
     });
     html += '</div><div>';
-    ALL_TOPICS.slice(half).forEach(t => {
-        const pct = topics[t] || 0;
-        html += `<div class="progress-item"><div class="progress-header"><span>${t}</span><span>${pct}%</span></div><div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div></div>`;
+    CFA_TOPICS.slice(half).forEach(t => {
+        const avgConf = t.modules.reduce((a, m) => a + (confCache[m] || 0), 0) / t.modules.length;
+        const pct = Math.round((avgConf / 5) * 100);
+        html += `<div class="progress-item"><div class="progress-header"><span>${t.emoji} ${t.name}</span><span>${pct}%</span></div><div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div></div>`;
     });
     html += '</div>';
     container.innerHTML = html;
 }
 
-function editProgress(el) {
-    const topic = el.dataset.topic;
-    const current = parseInt(el.textContent) || 0;
-    const val = prompt(`Update progress for ${topic} (0-100%):`, current);
-    if (val === null) return;
-    const pct = Math.max(0, Math.min(100, parseInt(val) || 0));
-    saveTopicProgress(topic, pct);
-}
-
-async function saveTopicProgress(topic, pct) {
-    if (!currentUser) return;
-    await sb.from('topic_progress').upsert({
-        user_id: currentUser.id,
-        topic_name: topic,
-        percentage: pct,
-        updated_at: new Date().toISOString()
-    }, { onConflict: 'user_id,topic_name' });
-    await loadTopicProgress();
-    await checkAchievements();
+function updateStudyOrder() {
+    const orderEmojis = ['1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣','🔟'];
+    const studyOrder = [
+        'Financial Statement Analysis', 'Fixed Income', 'Quantitative Methods', 'Equity Valuation',
+        'Portfolio Management', 'Derivatives', 'Alternative Investments', 'Corporate Issuers',
+        'Economics', 'Ethics'
+    ];
+    const tbody = document.getElementById('studyOrderTable');
+    tbody.innerHTML = studyOrder.map((name, i) => {
+        const topic = CFA_TOPICS.find(t => t.name === name);
+        if (!topic) return '';
+        const avgConf = topic.modules.reduce((a, m) => a + (confCache[m] || 0), 0) / topic.modules.length;
+        const pct = Math.round((avgConf / 5) * 100);
+        let statusClass = 'status-not-started', statusText = 'Not Started';
+        if (pct >= 100) { statusClass = 'status-complete'; statusText = 'Complete ✨'; }
+        else if (pct >= 60) { statusClass = 'status-review'; statusText = 'In Review'; }
+        else if (pct > 0) { statusClass = 'status-in-progress'; statusText = 'In Progress'; }
+        const suffix = name === 'Ethics' ? ' (Save for Last!)' : '';
+        return `<tr><td>${orderEmojis[i]}</td><td>${name}${suffix}</td><td><span class="status-badge ${statusClass}">${statusText}</span></td></tr>`;
+    }).join('');
 }
 
 // ============================================================
-// Study Sessions
+// Study Sessions / Hours Tracker
 // ============================================================
 async function logStudySession() {
     if (!currentUser) return;
     const hours = parseFloat(document.getElementById('sessionHours').value);
     const subject = document.getElementById('sessionSubject').value;
+    const date = document.getElementById('sessionDate').value || todayStr();
     if (!hours || hours <= 0) { alert('Enter hours!'); return; }
-
-    await sb.from('study_sessions').insert({
-        user_id: currentUser.id,
-        date: todayStr(),
-        hours,
-        subject: subject || null
-    });
-
+    await sb.from('study_sessions').insert({ user_id: currentUser.id, date, hours, subject: subject || null });
     document.getElementById('sessionHours').value = '';
     document.getElementById('sessionSubject').value = '';
     await loadStudySessions();
     await updateStreak();
-    await checkAchievements();
+    updateHoursTracker();
+    checkAchievements();
 }
+
+let allStudyHours = 0;
 
 async function loadStudySessions() {
     if (!currentUser) return;
-    const ws = weekStart();
-    const { data } = await sb.from('study_sessions')
-        .select('hours')
-        .eq('user_id', currentUser.id)
-        .gte('date', ws);
+    // All time total
+    const { data: allData } = await sb.from('study_sessions').select('date,hours,subject').eq('user_id', currentUser.id).order('date', { ascending: false });
+    allStudyHours = allData ? allData.reduce((a, b) => a + parseFloat(b.hours), 0) : 0;
 
-    const totalHrs = data ? data.reduce((a, b) => a + parseFloat(b.hours), 0) : 0;
-    document.getElementById('studyHours').textContent = Math.round(totalHrs * 10) / 10;
-    document.getElementById('weeklyHoursLabel').textContent = `${Math.round(totalHrs * 10) / 10}/25 hrs`;
-    document.getElementById('weeklyHoursBar').style.width = Math.min(100, (totalHrs / 25) * 100) + '%';
+    // Weekly
+    const ws = weekStart();
+    const weekHrs = allData ? allData.filter(d => d.date >= ws).reduce((a, b) => a + parseFloat(b.hours), 0) : 0;
+    document.getElementById('weeklyHoursLabel').textContent = `${Math.round(weekHrs * 10) / 10}/25 hrs`;
+    document.getElementById('weeklyHoursBar').style.width = Math.min(100, (weekHrs / 25) * 100) + '%';
+
+    // Recent log
+    const recent = allData ? allData.slice(0, 10) : [];
+    const logEl = document.getElementById('recentHoursLog');
+    if (recent.length) {
+        logEl.innerHTML = `<table><thead><tr><th>Date</th><th>Hours</th><th>Subject</th></tr></thead><tbody>${
+            recent.map(r => `<tr><td>${r.date}</td><td>${r.hours}</td><td>${r.subject || '-'}</td></tr>`).join('')
+        }</tbody></table>`;
+    } else {
+        logEl.innerHTML = '<div style="color:var(--text-muted);font-size:0.85rem;">No sessions logged yet</div>';
+    }
+
+    updateHoursTracker();
+}
+
+function updateHoursTracker() {
+    const goal = userSettings.total_hours_goal;
+    const studied = Math.round(allStudyHours * 10) / 10;
+    const pct = Math.min(100, Math.round((studied / goal) * 100));
+
+    document.getElementById('totalHoursStudied').textContent = studied;
+    document.getElementById('hoursProgressLabel').textContent = `${studied} / ${goal} hours`;
+    document.getElementById('hoursProgressPct').textContent = pct + '%';
+    document.getElementById('hoursProgressBar').style.width = pct + '%';
+
+    const examDate = new Date(userSettings.exam_date + 'T09:00:00');
+    const now = new Date();
+    const daysLeft = Math.max(1, Math.floor((examDate - now) / (1000 * 60 * 60 * 24)));
+    const remaining = Math.max(0, goal - studied);
+    const dailyNeeded = Math.round((remaining / daysLeft) * 10) / 10;
+
+    document.getElementById('dailyNeeded').textContent = dailyNeeded;
+
+    // Expected progress = (elapsed days / total days) * goal
+    const totalStudyDays = Math.floor((examDate - new Date('2025-01-01')) / (1000*60*60*24)); // rough start
+    const elapsedDays = Math.max(1, totalStudyDays - daysLeft);
+    const expectedHours = (elapsedDays / (elapsedDays + daysLeft)) * goal;
+    const ratio = studied / Math.max(1, expectedHours);
+
+    const indicator = document.getElementById('paceIndicator');
+    if (studied === 0) {
+        indicator.className = 'hours-indicator hours-yellow';
+        indicator.textContent = `📚 Start logging hours! ${dailyNeeded} hrs/day to reach ${goal} hours`;
+    } else if (ratio >= 0.9) {
+        indicator.className = 'hours-indicator hours-green';
+        indicator.textContent = `✅ On track! ${dailyNeeded} hrs/day to finish remaining ${remaining} hours`;
+        document.getElementById('paceStatus').textContent = '✅ on track!';
+    } else if (ratio >= 0.7) {
+        indicator.className = 'hours-indicator hours-yellow';
+        indicator.textContent = `⚠️ Slightly behind — need ${dailyNeeded} hrs/day for remaining ${remaining} hours`;
+        document.getElementById('paceStatus').textContent = '⚠️ catch up!';
+    } else {
+        indicator.className = 'hours-indicator hours-red';
+        indicator.textContent = `🚨 Behind schedule — need ${dailyNeeded} hrs/day for remaining ${remaining} hours`;
+        document.getElementById('paceStatus').textContent = '🚨 behind!';
+    }
 }
 
 // ============================================================
@@ -1394,47 +1297,32 @@ async function logPracticeQuestions() {
     const attempted = parseInt(document.getElementById('pqAttempted').value);
     const correct = parseInt(document.getElementById('pqCorrect').value);
     if (!attempted || attempted <= 0) { alert('Enter attempted count!'); return; }
-
     await sb.from('practice_questions').insert({
-        user_id: currentUser.id,
-        date: todayStr(),
-        attempted: attempted,
-        correct: Math.min(correct || 0, attempted)
+        user_id: currentUser.id, date: todayStr(), attempted, correct: Math.min(correct || 0, attempted)
     });
-
     document.getElementById('pqAttempted').value = '';
     document.getElementById('pqCorrect').value = '';
     await loadPracticeQuestions();
-    await checkAchievements();
+    checkAchievements();
 }
 
 async function loadPracticeQuestions() {
     if (!currentUser) return;
-    // All-time stats
-    const { data: allData } = await sb.from('practice_questions')
-        .select('attempted,correct')
-        .eq('user_id', currentUser.id);
-
+    const { data: allData } = await sb.from('practice_questions').select('attempted,correct').eq('user_id', currentUser.id);
     const totalAttempted = allData ? allData.reduce((a, b) => a + b.attempted, 0) : 0;
     const totalCorrect = allData ? allData.reduce((a, b) => a + b.correct, 0) : 0;
     const accuracy = totalAttempted > 0 ? Math.round((totalCorrect / totalAttempted) * 100) : 0;
-
     document.getElementById('totalQuestionsLabel').textContent = `${totalAttempted}/2000`;
     document.getElementById('totalQuestionsBar').style.width = Math.min(100, (totalAttempted / 2000) * 100) + '%';
     document.getElementById('accuracyLabel').textContent = accuracy + '%';
     document.getElementById('accuracyBar').style.width = accuracy + '%';
 
-    // Weekly
     const ws = weekStart();
-    const { data: weekData } = await sb.from('practice_questions')
-        .select('attempted')
-        .eq('user_id', currentUser.id)
-        .gte('date', ws);
+    const { data: weekData } = await sb.from('practice_questions').select('attempted').eq('user_id', currentUser.id).gte('date', ws);
     const weekQ = weekData ? weekData.reduce((a, b) => a + b.attempted, 0) : 0;
     document.getElementById('weeklyQuestionsLabel').textContent = `${weekQ}/150`;
     document.getElementById('weeklyQuestionsBar').style.width = Math.min(100, (weekQ / 150) * 100) + '%';
-
-    return { totalAttempted, totalCorrect, accuracy };
+    return { totalAttempted };
 }
 
 // ============================================================
@@ -1444,33 +1332,19 @@ async function logMockExam() {
     if (!currentUser) return;
     const score = parseFloat(document.getElementById('mockScore').value);
     if (isNaN(score) || score < 0 || score > 100) { alert('Enter a valid score (0-100)!'); return; }
-
-    await sb.from('mock_exams').insert({
-        user_id: currentUser.id,
-        date: todayStr(),
-        score
-    });
-
+    await sb.from('mock_exams').insert({ user_id: currentUser.id, date: todayStr(), score });
     document.getElementById('mockScore').value = '';
     await loadMockExams();
-    await checkAchievements();
+    checkAchievements();
 }
 
 async function loadMockExams() {
     if (!currentUser) return;
-    const { data } = await sb.from('mock_exams')
-        .select('score')
-        .eq('user_id', currentUser.id)
-        .order('date', { ascending: false });
-
+    const { data } = await sb.from('mock_exams').select('score').eq('user_id', currentUser.id).order('date', { ascending: false });
     const count = data ? data.length : 0;
-    const latest = count > 0 ? data[0].score : null;
     const best = count > 0 ? Math.max(...data.map(d => d.score)) : 0;
-
-    document.getElementById('practiceScore').textContent = latest !== null ? Math.round(latest) + '%' : '--';
     document.getElementById('mocksLabel').textContent = `${count}/6`;
     document.getElementById('mocksBar').style.width = Math.min(100, (count / 6) * 100) + '%';
-
     return { count, best };
 }
 
@@ -1478,43 +1352,16 @@ async function loadMockExams() {
 // Study Streak
 // ============================================================
 async function updateStreak() {
-    if (!currentUser) return;
-    // Get all distinct study dates, ordered desc
-    const { data } = await sb.from('study_sessions')
-        .select('date')
-        .eq('user_id', currentUser.id)
-        .order('date', { ascending: false });
-
-    if (!data || data.length === 0) {
-        await sb.from('study_streak').upsert({ user_id: currentUser.id, current_streak: 0, last_study_date: null }, { onConflict: 'user_id' });
-        displayStreak(0);
-        return;
-    }
-
-    // Get unique dates
+    if (!currentUser) return 0;
+    const { data } = await sb.from('study_sessions').select('date').eq('user_id', currentUser.id).order('date', { ascending: false });
+    if (!data || !data.length) { displayStreak(0); return 0; }
     const dates = [...new Set(data.map(d => d.date))].sort().reverse();
     let streak = 1;
     const today = todayStr();
     const yesterday = new Date(Date.now() - 86400000).toISOString().split('T')[0];
-
-    if (dates[0] !== today && dates[0] !== yesterday) {
-        streak = 0;
-    } else {
-        for (let i = 1; i < dates.length; i++) {
-            const prev = new Date(dates[i - 1]);
-            const curr = new Date(dates[i]);
-            const diffDays = (prev - curr) / 86400000;
-            if (diffDays === 1) streak++;
-            else break;
-        }
-    }
-
-    await sb.from('study_streak').upsert({
-        user_id: currentUser.id,
-        current_streak: streak,
-        last_study_date: dates[0]
-    }, { onConflict: 'user_id' });
-
+    if (dates[0] !== today && dates[0] !== yesterday) { streak = 0; }
+    else { for (let i = 1; i < dates.length; i++) { if ((new Date(dates[i-1]) - new Date(dates[i])) / 86400000 === 1) streak++; else break; } }
+    await sb.from('study_streak').upsert({ user_id: currentUser.id, current_streak: streak, last_study_date: dates[0] }, { onConflict: 'user_id' });
     displayStreak(streak);
     return streak;
 }
@@ -1531,84 +1378,48 @@ function displayStreak(streak) {
 // ============================================================
 async function checkAchievements() {
     if (!currentUser) return;
-
-    // Gather stats
-    const topics = {};
-    document.querySelectorAll('.editable-pct').forEach(el => {
-        topics[el.dataset.topic] = parseInt(el.textContent) || 0;
-    });
-
-    const { data: streakData } = await sb.from('study_streak')
-        .select('current_streak')
-        .eq('user_id', currentUser.id)
-        .single();
+    const { data: streakData } = await sb.from('study_streak').select('current_streak').eq('user_id', currentUser.id).single();
     const streak = streakData?.current_streak || 0;
-
-    const { data: pqData } = await sb.from('practice_questions')
-        .select('attempted')
-        .eq('user_id', currentUser.id);
+    const { data: pqData } = await sb.from('practice_questions').select('attempted').eq('user_id', currentUser.id);
     const totalAttempted = pqData ? pqData.reduce((a, b) => a + b.attempted, 0) : 0;
-
-    const { data: mockData } = await sb.from('mock_exams')
-        .select('score')
-        .eq('user_id', currentUser.id);
+    const { data: mockData } = await sb.from('mock_exams').select('score').eq('user_id', currentUser.id);
     const mockCount = mockData ? mockData.length : 0;
     const bestMock = mockCount > 0 ? Math.max(...mockData.map(d => parseFloat(d.score))) : 0;
+    const anyConfidence = Object.values(confCache).some(v => v > 0);
 
-    const stats = { topics, streak, totalAttempted, mockCount, bestMock };
-
-    // Check each badge
+    const stats = { streak, totalAttempted, mockCount, bestMock, anyConfidence, totalHours: allStudyHours };
     for (const badge of BADGES) {
-        const shouldUnlock = badge.check(stats);
-        if (shouldUnlock) {
+        if (badge.check(stats)) {
             await sb.from('achievements').upsert({
-                user_id: currentUser.id,
-                badge_id: badge.id,
-                unlocked: true,
-                unlocked_at: new Date().toISOString()
+                user_id: currentUser.id, badge_id: badge.id, unlocked: true, unlocked_at: new Date().toISOString()
             }, { onConflict: 'user_id,badge_id' });
         }
     }
-
     await renderAchievements();
 }
 
 async function renderAchievements() {
     if (!currentUser) return;
-    const { data } = await sb.from('achievements')
-        .select('badge_id,unlocked')
-        .eq('user_id', currentUser.id);
-
+    const { data } = await sb.from('achievements').select('badge_id,unlocked').eq('user_id', currentUser.id);
     const unlocked = new Set(data ? data.filter(a => a.unlocked).map(a => a.badge_id) : []);
-    const grid = document.getElementById('achievementGrid');
-    grid.innerHTML = BADGES.map(b => {
-        const isUnlocked = unlocked.has(b.id);
-        const bg = isUnlocked
-            ? (b.id === '7_day_streak' ? 'var(--lavender)' : 'var(--mint)')
-            : 'var(--pink-pale)';
-        return `<div style="text-align:center;padding:1rem;background:${bg};border-radius:1rem;${isUnlocked ? '' : 'opacity:0.5;'}">
+    document.getElementById('achievementGrid').innerHTML = BADGES.map(b => {
+        const u = unlocked.has(b.id);
+        const bg = u ? 'var(--mint)' : 'var(--pink-pale)';
+        return `<div style="text-align:center;padding:1rem;background:${bg};border-radius:1rem;${u ? '' : 'opacity:0.5;'}">
             <div style="font-size:2rem;">${b.emoji}</div>
             <div style="font-weight:600;font-size:0.85rem;">${b.name}</div>
-            <div style="font-size:0.75rem;color:var(--text-muted);">${isUnlocked ? 'Unlocked!' : 'Locked'}</div>
+            <div style="font-size:0.75rem;color:var(--text-muted);">${u ? 'Unlocked!' : 'Locked'}</div>
         </div>`;
     }).join('');
 }
 
 // ============================================================
-// Weekly topics reviewed count
+// Weekly topics reviewed
 // ============================================================
 async function loadWeeklyTopicsReviewed() {
-    // Count topics with sessions this week
     if (!currentUser) return;
-    const ws = weekStart();
-    const { data } = await sb.from('study_sessions')
-        .select('subject')
-        .eq('user_id', currentUser.id)
-        .gte('date', ws)
-        .not('subject', 'is', null);
-
-    const unique = new Set(data ? data.map(d => d.subject).filter(Boolean) : []);
-    const count = unique.size;
+    const { data } = await sb.from('study_sessions').select('subject').eq('user_id', currentUser.id).gte('date', weekStart()).not('subject', 'is', null);
+    const count = new Set(data ? data.map(d => d.subject).filter(Boolean) : []).size;
     document.getElementById('weeklyTopicsLabel').textContent = `${count}/5`;
     document.getElementById('weeklyTopicsBar').style.width = Math.min(100, (count / 5) * 100) + '%';
 }
@@ -1617,19 +1428,25 @@ async function loadWeeklyTopicsReviewed() {
 // Init
 // ============================================================
 async function initApp() {
+    await loadUserSettings();
     updateCountdown();
     setInterval(updateCountdown, 60000);
     setInterval(rotateLunaMessage, 30000);
 
+    await loadModuleData();
+    renderTopics();
+
     await Promise.all([
         loadGoals(),
-        loadTopicProgress(),
         loadStudySessions(),
         loadPracticeQuestions(),
         loadMockExams(),
         loadWeeklyTopicsReviewed(),
     ]);
-    const streak = await updateStreak();
+
+    updateOverallProgress();
+    updateStudyOrder();
+    await updateStreak();
     await renderAchievements();
     await checkAchievements();
 }
