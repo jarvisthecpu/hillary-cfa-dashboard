@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hillary's CFA Level 2 Study Dashboard ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-dark: #d6336c;
+            --pink-main: #f06595;
+            --pink-light: #faa2c1;
+            --pink-pale: #fff0f6;
+            --pink-soft: #ffdeeb;
+            --lavender: #e5dbff;
+            --lavender-dark: #9775fa;
+            --mint: #c3fae8;
+            --mint-dark: #38d9a9;
+            --peach: #ffe8cc;
+            --peach-dark: #ff922b;
+            --cream: #fffbf0;
+            --text-dark: #495057;
+            --text-muted: #868e96;
+            --white: #ffffff;
+            --shadow-soft: 0 4px 15px rgba(214, 51, 108, 0.15);
+            --shadow-card: 0 8px 25px rgba(214, 51, 108, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, var(--pink-pale) 0%, var(--lavender) 50%, var(--mint) 100%);
+            background-attachment: fixed;
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Decorative Elements */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.3;
+        }
+        .sparkle-1 { top: 10%; left: 5%; font-size: 2rem; animation: twinkle 2s ease-in-out infinite; }
+        .sparkle-2 { top: 20%; right: 10%; font-size: 1.5rem; animation: twinkle 2.5s ease-in-out infinite 0.5s; }
+        .sparkle-3 { bottom: 30%; left: 8%; font-size: 1.8rem; animation: twinkle 3s ease-in-out infinite 1s; }
+        .sparkle-4 { bottom: 15%; right: 15%; font-size: 2.2rem; animation: twinkle 2.2s ease-in-out infinite 0.3s; }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.2); }
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--pink-main) 0%, var(--lavender-dark) 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-text {
+            font-family: 'Pacifico', cursive;
+            font-size: 1.8rem;
+        }
+
+        .logo-cat {
+            font-size: 2.5rem;
+            animation: catBounce 3s ease-in-out infinite;
+        }
+
+        @keyframes catBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .header-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .countdown-box {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.75rem 1.25rem;
+            border-radius: 1rem;
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .countdown-label {
+            font-size: 0.75rem;
+            opacity: 0.9;
+        }
+
+        .countdown-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* Navigation */
+        .nav {
+            background: var(--white);
+            border-bottom: 3px solid var(--pink-soft);
+            padding: 0.5rem 2rem;
+            position: sticky;
+            top: 85px;
+            z-index: 99;
+        }
+
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding: 0.5rem 0;
+        }
+
+        .nav-btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 2rem;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .nav-btn:hover {
+            background: var(--pink-pale);
+            color: var(--pink-dark);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--pink-main), var(--lavender-dark));
+            color: white;
+            box-shadow: var(--shadow-soft);
+        }
+
+        /* Main Content */
+        .main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--pink-dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 1.5rem;
+            border: 2px solid var(--pink-pale);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(214, 51, 108, 0.15);
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--pink-dark);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        /* Stats Cards */
+        .stat-card {
+            background: linear-gradient(135deg, var(--white) 0%, var(--pink-pale) 100%);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-card);
+            border: 2px solid var(--pink-soft);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: scale(1.03);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--pink-dark);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .stat-sub {
+            font-size: 0.8rem;
+            color: var(--mint-dark);
+            margin-top: 0.3rem;
+            font-weight: 600;
+        }
+
+        /* Luna Cat Card */
+        .luna-card {
+            background: linear-gradient(135deg, var(--lavender) 0%, var(--pink-soft) 100%);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .luna-emoji {
+            font-size: 4rem;
+            animation: catPurr 2s ease-in-out infinite;
+        }
+
+        @keyframes catPurr {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .luna-message {
+            font-style: italic;
+            color: var(--text-dark);
+            margin-top: 0.75rem;
+            font-weight: 500;
+        }
+
+        .luna-name {
+            font-family: 'Pacifico', cursive;
+            color: var(--pink-dark);
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Progress Bars */
+        .progress-item {
+            margin-bottom: 1.25rem;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background: var(--pink-pale);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            background: linear-gradient(90deg, var(--pink-main), var(--lavender-dark));
+        }
+
+        .progress-fill.green {
+            background: linear-gradient(90deg, var(--mint-dark), #20c997);
+        }
+
+        .progress-fill.peach {
+            background: linear-gradient(90deg, var(--peach-dark), #fcc419);
+        }
+
+        /* Checklists */
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.85rem;
+            border-radius: 1rem;
+            transition: all 0.2s ease;
+            margin-bottom: 0.5rem;
+            background: var(--pink-pale);
+        }
+
+        .checklist-item:hover {
+            background: var(--pink-soft);
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            accent-color: var(--pink-main);
+            cursor: pointer;
+        }
+
+        .checklist-item.checked label {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .checklist-item label {
+            cursor: pointer;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .checklist-item .time-badge {
+            font-size: 0.75rem;
+            background: var(--white);
+            padding: 0.25rem 0.6rem;
+            border-radius: 1rem;
+            color: var(--pink-dark);
+            font-weight: 600;
+        }
+
+        /* Topic Cards */
+        .topic-card {
+            background: var(--white);
+            border-radius: 1rem;
+            padding: 1rem;
+            border: 2px solid var(--pink-pale);
+            margin-bottom: 0.75rem;
+            transition: all 0.2s ease;
+        }
+
+        .topic-card:hover {
+            border-color: var(--pink-main);
+            background: var(--pink-pale);
+        }
+
+        .topic-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .topic-name {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .topic-weight {
+            font-size: 0.8rem;
+            background: linear-gradient(135deg, var(--pink-main), var(--lavender-dark));
+            color: white;
+            padding: 0.25rem 0.6rem;
+            border-radius: 1rem;
+            font-weight: 600;
+        }
+
+        .topic-modules {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Motivational Quote */
+        .quote-card {
+            background: linear-gradient(135deg, var(--pink-main) 0%, var(--lavender-dark) 100%);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            color: white;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .quote-text {
+            font-size: 1.3rem;
+            font-style: italic;
+            margin-bottom: 0.75rem;
+            font-weight: 500;
+        }
+
+        .quote-author {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Schedule Table */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .schedule-table th {
+            background: linear-gradient(135deg, var(--pink-main), var(--lavender-dark));
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .schedule-table th:first-child {
+            border-radius: 1rem 0 0 0;
+        }
+
+        .schedule-table th:last-child {
+            border-radius: 0 1rem 0 0;
+        }
+
+        .schedule-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--pink-pale);
+        }
+
+        .schedule-table tr:hover {
+            background: var(--pink-pale);
+        }
+
+        .schedule-table tr:last-child td:first-child {
+            border-radius: 0 0 0 1rem;
+        }
+
+        .schedule-table tr:last-child td:last-child {
+            border-radius: 0 0 1rem 0;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            display: inline-block;
+            padding: 0.3rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-not-started { background: var(--pink-pale); color: var(--pink-dark); }
+        .status-in-progress { background: var(--peach); color: var(--peach-dark); }
+        .status-review { background: var(--lavender); color: var(--lavender-dark); }
+        .status-complete { background: var(--mint); color: var(--mint-dark); }
+
+        /* Countdown Section */
+        .countdown-big {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .countdown-unit {
+            background: var(--white);
+            border-radius: 1.5rem;
+            padding: 1.5rem 2rem;
+            text-align: center;
+            box-shadow: var(--shadow-card);
+            border: 3px solid var(--pink-soft);
+            min-width: 120px;
+        }
+
+        .countdown-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--pink-dark);
+        }
+
+        .countdown-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* Charts Container */
+        .chart-container {
+            position: relative;
+            height: 250px;
+            margin: 1rem 0;
+        }
+
+        /* Cute Alert */
+        .cute-alert {
+            background: linear-gradient(135deg, var(--mint) 0%, var(--lavender) 100%);
+            border-radius: 1rem;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 2px solid var(--mint-dark);
+        }
+
+        .cute-alert-icon {
+            font-size: 1.5rem;
+        }
+
+        .cute-alert-text {
+            font-weight: 500;
+        }
+
+        /* Weekly Schedule Grid */
+        .week-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .day-card {
+            background: var(--pink-pale);
+            border-radius: 1rem;
+            padding: 0.75rem;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        .day-card.today {
+            background: linear-gradient(135deg, var(--pink-main), var(--lavender-dark));
+            color: white;
+        }
+
+        .day-name {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .day-hours {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        /* Study Tip */
+        .tip-card {
+            background: linear-gradient(135deg, var(--peach) 0%, var(--pink-soft) 100%);
+            border-radius: 1rem;
+            padding: 1rem 1.5rem;
+            margin-top: 1rem;
+            border-left: 4px solid var(--peach-dark);
+        }
+
+        .tip-title {
+            font-weight: 700;
+            color: var(--peach-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer Luna */
+        .footer-luna {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+        }
+
+        .footer-luna .cat {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav {
+                top: 140px;
+            }
+
+            .nav-content {
+                justify-content: center;
+            }
+
+            .grid-2, .grid-3, .grid-4 {
+                grid-template-columns: 1fr;
+            }
+
+            .countdown-big {
+                gap: 1rem;
+            }
+
+            .countdown-unit {
+                min-width: 80px;
+                padding: 1rem;
+            }
+
+            .countdown-number {
+                font-size: 2rem;
+            }
+
+            .week-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .main {
+                padding: 1rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .header, .nav { position: static; }
+            .section { display: block !important; page-break-inside: avoid; }
+            .sparkle { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Decorative Sparkles -->
+    <div class="sparkle sparkle-1">✨</div>
+    <div class="sparkle sparkle-2">💖</div>
+    <div class="sparkle sparkle-3">⭐</div>
+    <div class="sparkle sparkle-4">🌸</div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-cat">🐱</span>
+                <div>
+                    <div class="logo-text">Hillary's CFA Journey</div>
+                    <div class="header-subtitle">Level 2 Study Dashboard ✨</div>
+                </div>
+            </div>
+            <div class="countdown-box">
+                <div class="countdown-label">Exam Day: May 19, 2026</div>
+                <div class="countdown-value" id="headerCountdown">Loading...</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-content">
+            <button class="nav-btn active" data-section="dashboard">🏠 Dashboard</button>
+            <button class="nav-btn" data-section="topics">📚 Study Topics</button>
+            <button class="nav-btn" data-section="schedule">📅 Schedule</button>
+            <button class="nav-btn" data-section="progress">📊 Progress</button>
+            <button class="nav-btn" data-section="motivation">💪 Motivation</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Dashboard Section -->
+        <section class="section active" id="dashboard">
+            <h2 class="section-title">🌸 Today's Overview</h2>
+
+            <div class="quote-card">
+                <div class="quote-text">"Success is not final, failure is not fatal: it is the courage to continue that counts."</div>
+                <div class="quote-author">— Winston Churchill 💕</div>
+            </div>
+
+            <div class="grid-4">
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-value" id="daysLeft">---</div>
+                    <div class="stat-label">Days Until Exam</div>
+                    <div class="stat-sub">You've got this! 💪</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📖</div>
+                    <div class="stat-value" id="topicsComplete">0/10</div>
+                    <div class="stat-label">Topics Complete</div>
+                    <div class="stat-sub">Keep going! 🌟</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏰</div>
+                    <div class="stat-value" id="studyHours">0</div>
+                    <div class="stat-label">Study Hours</div>
+                    <div class="stat-sub">This Week</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-value" id="practiceScore">--</div>
+                    <div class="stat-label">Practice Score</div>
+                    <div class="stat-sub">Latest Mock</div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-title">🌅 Today's Study Goals</div>
+                    <ul class="checklist" id="dailyGoals">
+                        <li class="checklist-item">
+                            <input type="checkbox" id="g1" onchange="toggleCheck(this)">
+                            <label for="g1">Complete FSA Chapter 2 - Pension Accounting</label>
+                            <span class="time-badge">2 hrs</span>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox" id="g2" onchange="toggleCheck(this)">
+                            <label for="g2">Practice 20 Fixed Income Questions</label>
+                            <span class="time-badge">1 hr</span>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox" id="g3" onchange="toggleCheck(this)">
+                            <label for="g3">Review Yesterday's Notes</label>
+                            <span class="time-badge">30 min</span>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox" id="g4" onchange="toggleCheck(this)">
+                            <label for="g4">Watch Derivatives Video Lecture</label>
+                            <span class="time-badge">45 min</span>
+                        </li>
+                        <li class="checklist-item">
+                            <input type="checkbox" id="g5" onchange="toggleCheck(this)">
+                            <label for="g5">Make Flashcards for Key Formulas</label>
+                            <span class="time-badge">30 min</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📈 Weekly Study Progress</div>
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span>Study Hours Goal</span>
+                            <span>15/25 hrs</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 60%;"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span>Practice Questions</span>
+                            <span>85/150</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill green" style="width: 57%;"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span>Topics Reviewed</span>
+                            <span>3/5</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill peach" style="width: 60%;"></div>
+                        </div>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-title">💡 Study Tip of the Day</div>
+                        Use the Pomodoro technique: 25 min study, 5 min break. After 4 cycles, take a 15-30 min break!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Luna Card -->
+            <div class="grid-2">
+                <div class="luna-card">
+                    <div class="luna-emoji">🐱</div>
+                    <div class="luna-name">Luna says:</div>
+                    <div class="luna-message" id="lunaMessage">"Meow! You're doing amazing, Hillary! Time for a study break and some chin scratches? 😺"</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">🔥 Current Study Streak</div>
+                    <div style="text-align: center; padding: 1rem;">
+                        <div style="font-size: 4rem; margin-bottom: 0.5rem;">🔥</div>
+                        <div style="font-size: 2.5rem; font-weight: 700; color: var(--pink-dark);">7 Days</div>
+                        <div style="color: var(--text-muted);">Keep it going! You're on fire! 🌟</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Study Topics Section -->
+        <section class="section" id="topics">
+            <h2 class="section-title">📚 CFA Level 2 Study Topics</h2>
+
+            <div class="cute-alert">
+                <span class="cute-alert-icon">💡</span>
+                <span class="cute-alert-text">Pro Tip: Start with high-weight topics while you're fresh! FSA, Equity, and Fixed Income are your biggest point opportunities.</span>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-title">📊 High Weight Topics (10-15%)</div>
+                    
+                    <div class="topic-card">
+                        <div class="topic-header">
+                            <span class="topic-name">📑 Financial Statement Analysis</span>
+                            <span class="topic-weight">10-15%</span>
+                        </div>
+                        <div class="topic-modules">Learning Modules 10-15 • Focus: Pension accounting, intercorporate investments</div>
+                        <div class="progress-bar" style="margin-top: 0.5rem;">
+                            <div class="progress-fill" style="width: 25%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="topic-card">
+                        <div class="topic-header">
+                            <span class="topic-name">📈 Equity Valuation</span>
+                            <span class="topic-weight">10-15%</span>
+                        </div>
+                        <div class="topic-modules">Learning Modules 20-25 • Focus: DCF, residual income, comparables</div>
+                        <div class="progress-bar" style="margin-top: 0.5rem;">
+                            <div class="progress-fill" style="width: 15%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="topic-card">
+                        <div class="topic-header">
+                            <span class="topic-name">💵 Fixed Income</span>
+                            <span class="topic-weight">10-15%</span>
+                        </div>
+                        <div class="topic-modules">Learning Modules 26-30 • Focus: Bond valuation, binomial trees</div>
+                        <div class="progress-bar" style="margin-top: 0.5rem;">
+                            <div class="progress-fill" style="width: 10%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="topic-card">
+                        <div class="topic-header">
+                            <span class="topic-name">⚖️ Ethics</span>
+                            <span class="topic-weight">10-15%</span>
+                        </div>
+                        <div class="topic-modules">Learning Modules 43-45 • Focus: Code & Standards application</div>
+                        <div class="progress-bar" style="margin-top: 0.5rem;">
+                            <div class="progress-fill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📋 Medium Weight Topics (5-10%)</div>
+
+                    <div class="topic-card">
+                        <div class="topic-header">
+                            <span class="topic-name">🔢 Quantitative Methods</span>
+                            <span class="topic-weight">5-10%</span>
+                        </div>
+                        <div class="topic-modules">Learning Modules 1-7 • Focus: Regression, time series</div>
+                        <div class="progress-bar" style="margin-top: 0.5rem;">
+                            <div class="progress-fill green" style="width: 40%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="topic-card">
+                        <div class="topic-header">
+                            <span class="topic-name">💼 Portfolio Management</span>
+                            <span class="topic-weight">5-15%</span>
+                        </div>
+                        <div class="topic-modules">Learning Modules 37-42 • Focus: Active management, risk models</div>
+                        <div class="progress-bar" style="margin-top: 0.5rem;">
+                            <div class="progress-fill green" style="width: 5%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="topic-card">
+                        <div class="topic-header">
+                            <span class="topic-name">📉 Derivatives</span>
+                            <span class="topic-weight">5-10%</span>
+                        </div>
+                        <div class="topic-modules">Learning Modules 31-32 • Focus: Pricing, valuation, strategies</div>
+                        <div class="progress-bar" style="margin-top: 0.5rem;">
+                            <div class="progress-fill peach" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="topic-card">
+                        <div class="topic-header">
+                            <span class="topic-name">🏠 Alternative Investments</span>
+                            <span class="topic-weight">5-10%</span>
+                        </div>
+                        <div class="topic-modules">Learning Modules 33-36 • Focus: Real estate, PE valuation</div>
+                        <div class="progress-bar" style="margin-top: 0.5rem;">
+                            <div class="progress-fill peach" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="topic-card">
+                        <div class="topic-header">
+                            <span class="topic-name">🏢 Corporate Issuers</span>
+                            <span class="topic-weight">5-10%</span>
+                        </div>
+                        <div class="topic-modules">Learning Modules 16-19 • Focus: Capital structure, M&A</div>
+                        <div class="progress-bar" style="margin-top: 0.5rem;">
+                            <div class="progress-fill peach" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="topic-card">
+                        <div class="topic-header">
+                            <span class="topic-name">🌍 Economics</span>
+                            <span class="topic-weight">5-10%</span>
+                        </div>
+                        <div class="topic-modules">Learning Modules 8-9 • Focus: Currency exchange, growth</div>
+                        <div class="progress-bar" style="margin-top: 0.5rem;">
+                            <div class="progress-fill peach" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Schedule Section -->
+        <section class="section" id="schedule">
+            <h2 class="section-title">📅 Study Schedule</h2>
+
+            <div class="card">
+                <div class="card-title">📆 Exam Countdown</div>
+                <div class="countdown-big">
+                    <div class="countdown-unit">
+                        <div class="countdown-number" id="months">--</div>
+                        <div class="countdown-text">Months</div>
+                    </div>
+                    <div class="countdown-unit">
+                        <div class="countdown-number" id="weeks">--</div>
+                        <div class="countdown-text">Weeks</div>
+                    </div>
+                    <div class="countdown-unit">
+                        <div class="countdown-number" id="days">--</div>
+                        <div class="countdown-text">Days</div>
+                    </div>
+                    <div class="countdown-unit">
+                        <div class="countdown-number" id="hours">--</div>
+                        <div class="countdown-text">Hours</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-title">📖 Recommended Study Order</div>
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Order</th>
+                                <th>Topic</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1️⃣</td>
+                                <td>Financial Statement Analysis</td>
+                                <td><span class="status-badge status-in-progress">In Progress</span></td>
+                            </tr>
+                            <tr>
+                                <td>2️⃣</td>
+                                <td>Fixed Income</td>
+                                <td><span class="status-badge status-not-started">Not Started</span></td>
+                            </tr>
+                            <tr>
+                                <td>3️⃣</td>
+                                <td>Quantitative Methods</td>
+                                <td><span class="status-badge status-in-progress">In Progress</span></td>
+                            </tr>
+                            <tr>
+                                <td>4️⃣</td>
+                                <td>Equity Valuation</td>
+                                <td><span class="status-badge status-not-started">Not Started</span></td>
+                            </tr>
+                            <tr>
+                                <td>5️⃣</td>
+                                <td>Portfolio Management</td>
+                                <td><span class="status-badge status-not-started">Not Started</span></td>
+                            </tr>
+                            <tr>
+                                <td>6️⃣</td>
+                                <td>Derivatives</td>
+                                <td><span class="status-badge status-not-started">Not Started</span></td>
+                            </tr>
+                            <tr>
+                                <td>7️⃣</td>
+                                <td>Alternative Investments</td>
+                                <td><span class="status-badge status-not-started">Not Started</span></td>
+                            </tr>
+                            <tr>
+                                <td>8️⃣</td>
+                                <td>Corporate Issuers</td>
+                                <td><span class="status-badge status-not-started">Not Started</span></td>
+                            </tr>
+                            <tr>
+                                <td>9️⃣</td>
+                                <td>Economics</td>
+                                <td><span class="status-badge status-not-started">Not Started</span></td>
+                            </tr>
+                            <tr>
+                                <td>🔟</td>
+                                <td>Ethics (Save for Last!)</td>
+                                <td><span class="status-badge status-not-started">Not Started</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🗓️ This Week's Study Plan</div>
+                    <div class="week-grid">
+                        <div class="day-card">
+                            <div class="day-name">Mon</div>
+                            <div class="day-hours">3h</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">FSA</div>
+                        </div>
+                        <div class="day-card">
+                            <div class="day-name">Tue</div>
+                            <div class="day-hours">3h</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">FSA</div>
+                        </div>
+                        <div class="day-card">
+                            <div class="day-name">Wed</div>
+                            <div class="day-hours">2.5h</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Quant</div>
+                        </div>
+                        <div class="day-card today">
+                            <div class="day-name">Thu</div>
+                            <div class="day-hours">3h</div>
+                            <div style="font-size: 0.75rem;">Practice</div>
+                        </div>
+                        <div class="day-card">
+                            <div class="day-name">Fri</div>
+                            <div class="day-hours">2h</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Review</div>
+                        </div>
+                        <div class="day-card">
+                            <div class="day-name">Sat</div>
+                            <div class="day-hours">4h</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Mock</div>
+                        </div>
+                        <div class="day-card">
+                            <div class="day-name">Sun</div>
+                            <div class="day-hours">2h</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Light</div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem; color: var(--text-muted);">
+                        <strong>Weekly Target:</strong> 20 hours 📚
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">🎯 Key Milestones</div>
+                <div class="grid-4">
+                    <div class="stat-card">
+                        <div class="stat-icon">📚</div>
+                        <div style="font-weight: 700; color: var(--pink-dark);">March 15</div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Complete First Pass</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📝</div>
+                        <div style="font-weight: 700; color: var(--pink-dark);">April 1</div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Start Mock Exams</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔄</div>
+                        <div style="font-weight: 700; color: var(--pink-dark);">April 15</div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Complete Review</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🎉</div>
+                        <div style="font-weight: 700; color: var(--pink-dark);">May 19</div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">EXAM DAY! 🌟</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Section -->
+        <section class="section" id="progress">
+            <h2 class="section-title">📊 Study Progress</h2>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-title">📈 Overall Progress</div>
+                    <div style="text-align: center; padding: 1rem;">
+                        <div style="font-size: 4rem; font-weight: 700; color: var(--pink-dark);">18%</div>
+                        <div style="color: var(--text-muted);">of curriculum completed</div>
+                    </div>
+                    <div class="progress-bar" style="height: 20px;">
+                        <div class="progress-fill" style="width: 18%;"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 0.5rem; font-size: 0.85rem; color: var(--text-muted);">
+                        <span>8 of 45 Learning Modules</span>
+                        <span>Goal: 100% by April 15</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🎯 Practice Question Stats</div>
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span>Questions Attempted</span>
+                            <span>320/2000</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 16%;"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span>Accuracy Rate</span>
+                            <span>68%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill green" style="width: 68%;"></div>
+                        </div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-header">
+                            <span>Mock Exams Completed</span>
+                            <span>0/6</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill peach" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">📚 Topic Progress Breakdown</div>
+                <div class="grid-2">
+                    <div>
+                        <div class="progress-item">
+                            <div class="progress-header">
+                                <span>Financial Statement Analysis</span>
+                                <span>25%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 25%;"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-header">
+                                <span>Fixed Income</span>
+                                <span>10%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 10%;"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-header">
+                                <span>Quantitative Methods</span>
+                                <span>40%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill green" style="width: 40%;"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-header">
+                                <span>Equity Valuation</span>
+                                <span>15%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 15%;"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-header">
+                                <span>Portfolio Management</span>
+                                <span>5%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 5%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="progress-item">
+                            <div class="progress-header">
+                                <span>Derivatives</span>
+                                <span>0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-header">
+                                <span>Alternative Investments</span>
+                                <span>0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-header">
+                                <span>Corporate Issuers</span>
+                                <span>0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-header">
+                                <span>Economics</span>
+                                <span>0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-header">
+                                <span>Ethics</span>
+                                <span>0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Motivation Section -->
+        <section class="section" id="motivation">
+            <h2 class="section-title">💪 Motivation Station</h2>
+
+            <div class="luna-card" style="margin-bottom: 1.5rem;">
+                <div class="luna-emoji">🐱✨</div>
+                <div class="luna-name">Luna the Grey Tabby</div>
+                <div class="luna-message">"Hillary, remember that every expert was once a beginner! I believe in you - now let's conquer those vignettes! Purr purr 💕"</div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-title">🌟 Daily Affirmations</div>
+                    <ul class="checklist">
+                        <li class="checklist-item" style="background: var(--mint);">
+                            <span style="font-size: 1.5rem;">💖</span>
+                            <label>I am capable of passing the CFA Level 2 exam</label>
+                        </li>
+                        <li class="checklist-item" style="background: var(--lavender);">
+                            <span style="font-size: 1.5rem;">🌸</span>
+                            <label>Every hour I study brings me closer to success</label>
+                        </li>
+                        <li class="checklist-item" style="background: var(--peach);">
+                            <span style="font-size: 1.5rem;">⭐</span>
+                            <label>I embrace challenges as opportunities to grow</label>
+                        </li>
+                        <li class="checklist-item" style="background: var(--pink-soft);">
+                            <span style="font-size: 1.5rem;">🦋</span>
+                            <label>My dedication will lead to my success</label>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🏆 Achievement Badges</div>
+                    <div class="grid-3" style="gap: 1rem;">
+                        <div style="text-align: center; padding: 1rem; background: var(--mint); border-radius: 1rem;">
+                            <div style="font-size: 2rem;">📚</div>
+                            <div style="font-weight: 600; font-size: 0.85rem;">First Chapter</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Unlocked!</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: var(--lavender); border-radius: 1rem;">
+                            <div style="font-size: 2rem;">🔥</div>
+                            <div style="font-weight: 600; font-size: 0.85rem;">7 Day Streak</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Unlocked!</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: var(--pink-pale); border-radius: 1rem; opacity: 0.5;">
+                            <div style="font-size: 2rem;">🎯</div>
+                            <div style="font-weight: 600; font-size: 0.85rem;">100 Questions</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Locked</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: var(--pink-pale); border-radius: 1rem; opacity: 0.5;">
+                            <div style="font-size: 2rem;">📝</div>
+                            <div style="font-weight: 600; font-size: 0.85rem;">First Mock</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Locked</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: var(--pink-pale); border-radius: 1rem; opacity: 0.5;">
+                            <div style="font-size: 2rem;">💯</div>
+                            <div style="font-weight: 600; font-size: 0.85rem;">70%+ Score</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Locked</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: var(--pink-pale); border-radius: 1rem; opacity: 0.5;">
+                            <div style="font-size: 2rem;">👑</div>
+                            <div style="font-weight: 600; font-size: 0.85rem;">CFA L2 Pass</div>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Coming Soon!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">💬 Inspiring Quotes</div>
+                <div class="grid-2">
+                    <div class="quote-card" style="margin-bottom: 0;">
+                        <div class="quote-text">"The only way to do great work is to love what you do."</div>
+                        <div class="quote-author">— Steve Jobs 🍎</div>
+                    </div>
+                    <div class="quote-card" style="margin-bottom: 0; background: linear-gradient(135deg, var(--mint-dark) 0%, #20c997 100%);">
+                        <div class="quote-text">"Believe you can and you're halfway there."</div>
+                        <div class="quote-author">— Theodore Roosevelt 🌟</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">🧘 Self-Care Reminders</div>
+                <div class="cute-alert" style="background: linear-gradient(135deg, var(--pink-soft) 0%, var(--lavender) 100%); border-color: var(--pink-main);">
+                    <span class="cute-alert-icon">💝</span>
+                    <span class="cute-alert-text">Remember: Taking breaks and caring for yourself is part of successful studying! Luna approves of nap breaks 🐱💤</span>
+                </div>
+                <ul class="checklist">
+                    <li class="checklist-item">
+                        <input type="checkbox" id="sc1" onchange="toggleCheck(this)">
+                        <label for="sc1">💧 Stay hydrated - drink water!</label>
+                    </li>
+                    <li class="checklist-item">
+                        <input type="checkbox" id="sc2" onchange="toggleCheck(this)">
+                        <label for="sc2">🚶‍♀️ Take a 10-minute walk break</label>
+                    </li>
+                    <li class="checklist-item">
+                        <input type="checkbox" id="sc3" onchange="toggleCheck(this)">
+                        <label for="sc3">😴 Get 7-8 hours of sleep</label>
+                    </li>
+                    <li class="checklist-item">
+                        <input type="checkbox" id="sc4" onchange="toggleCheck(this)">
+                        <label for="sc4">🐱 Give Luna some cuddles!</label>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <div class="footer-luna">
+            <div class="cat">🐱</div>
+            <div><strong>Luna & Hillary</strong> • CFA Level 2 Journey 2026</div>
+            <div style="margin-top: 0.5rem;">Made with 💕 • You've got this! ✨</div>
+        </div>
+    </main>
+
+    <script>
+        // Navigation
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.section).classList.add('active');
+            });
+        });
+
+        // Countdown Calculator
+        function updateCountdown() {
+            const examDate = new Date('2026-05-19T09:00:00');
+            const now = new Date();
+            const diff = examDate - now;
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const weeks = Math.floor(days / 7);
+                const months = Math.floor(days / 30);
+
+                document.getElementById('daysLeft').textContent = days;
+                document.getElementById('headerCountdown').textContent = `${days} days to go! 💪`;
+                document.getElementById('months').textContent = months;
+                document.getElementById('weeks').textContent = weeks;
+                document.getElementById('days').textContent = days % 7;
+                document.getElementById('hours').textContent = hours;
+            }
+        }
+
+        // Luna Messages
+        const lunaMessages = [
+            "Meow! You're doing amazing, Hillary! Time for a study break and some chin scratches? 😺",
+            "Purr purr... FSA might be tough, but you're tougher! 💪🐱",
+            "Luna believes in you! Now back to those vignettes! 📚✨",
+            "Remember: even the longest journey begins with a single paw step! 🐾",
+            "You studied hard today! Luna thinks you deserve a treat! 🍪🐱",
+            "Derivatives? More like deri-va-tives you CAN do! Meow! 😸",
+            "Luna says: Take a stretch break! 🐱💕",
+            "Every CFA charterholder started exactly where you are now! Keep going! 🌟"
+        ];
+
+        function rotateLunaMessage() {
+            const messageEl = document.getElementById('lunaMessage');
+            const randomIndex = Math.floor(Math.random() * lunaMessages.length);
+            messageEl.textContent = `"${lunaMessages[randomIndex]}"`;
+        }
+
+        // Toggle checkbox styling
+        function toggleCheck(checkbox) {
+            const item = checkbox.closest('.checklist-item');
+            if (checkbox.checked) {
+                item.classList.add('checked');
+            } else {
+                item.classList.remove('checked');
+            }
+            saveProgress();
+        }
+
+        // Save progress to localStorage
+        function saveProgress() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const states = {};
+            checkboxes.forEach(cb => {
+                states[cb.id] = cb.checked;
+            });
+            localStorage.setItem('hillary-cfa-progress', JSON.stringify(states));
+        }
+
+        // Load progress from localStorage
+        function loadProgress() {
+            const saved = localStorage.getItem('hillary-cfa-progress');
+            if (saved) {
+                const states = JSON.parse(saved);
+                Object.keys(states).forEach(id => {
+                    const cb = document.getElementById(id);
+                    if (cb) {
+                        cb.checked = states[id];
+                        if (states[id]) {
+                            cb.closest('.checklist-item')?.classList.add('checked');
+                        }
+                    }
+                });
+            }
+        }
+
+        // Initialize
+        updateCountdown();
+        loadProgress();
+        setInterval(updateCountdown, 60000); // Update every minute
+        setInterval(rotateLunaMessage, 30000); // Rotate Luna message every 30 seconds
+
+        // Current date display
+        const today = new Date();
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    </script>
+</body>
+</html>

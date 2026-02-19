@@ -1,0 +1,10 @@
+{
+  "name": "hillary-cfa-dashboard",
+  "version": "1.0.0",
+  "description": "Hillary's CFA Level 2 Study Dashboard",
+  "private": true,
+  "scripts": {
+    "start": "npx serve public",
+    "dev": "npx serve public -p 3000"
+  }
+}
